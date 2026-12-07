@@ -1,6 +1,8 @@
 import { cn } from "cn"
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google"
 
+import { THEME_INIT_SCRIPT } from "@/lib/theme"
+
 import "@/styles/tailwind.css"
 
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] })
@@ -9,8 +11,17 @@ const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subset
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={cn(manrope.variable, inter.variable, jetbrainsMono.variable, "antialiased")}>
-      <body className="bg-neutral-50 font-sans text-neutral-900">{children}</body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={cn(manrope.variable, inter.variable, jetbrainsMono.variable, "antialiased")}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="bg-neutral-50 font-sans text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50">
+        {children}
+      </body>
     </html>
   )
 }

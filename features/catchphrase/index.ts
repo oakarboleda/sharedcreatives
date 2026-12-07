@@ -1,0 +1,1 @@
+export { CatchphraseSection } from "./CatchphraseSection"
