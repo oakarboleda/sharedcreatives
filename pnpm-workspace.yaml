@@ -13,3 +13,7 @@ overrides:
 
 # Install only package versions published at least 7 days ago (in minutes).
 minimumReleaseAge: 10080
+
+# animejs@5.0.0 published 2026-12-01; allow before the 7-day gate.
+minimumReleaseAgeExclude:
+  - animejs
