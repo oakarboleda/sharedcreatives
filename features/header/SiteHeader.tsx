@@ -1,52 +1,135 @@
 "use client"
 
 import { cn } from "cn"
+import { ArrowDownRight, Menu, X } from "lucide-react"
+import { useState } from "react"
 
 import { JoinModal } from "@/features/modal"
 
 import { Logo } from "./Logo"
-import { ThemeSlider } from "./ThemeSlider"
+import { ThemeToggle } from "./ThemeToggle"
+
+const links = [
+  { href: "#why", label: "Why" },
+  { href: "#work", label: "Work" },
+  { href: "#pricing", label: "Pricing" },
+  { href: "#faq", label: "FAQ" },
+] as const
+
+function CornerFillet({ side }: { side: "left" | "right" }) {
+  return (
+    <svg
+      className={cn(
+        "pointer-events-none absolute top-0 text-neutral-950 max-[850px]:hidden",
+        side === "left" ? "-left-12 rotate-180" : "-right-12 rotate-90"
+      )}
+      width="50"
+      height="50"
+      viewBox="0 0 50 50"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M0 0C0 37.3 9 50 50 50H0V0Z" fill="currentColor" />
+    </svg>
+  )
+}
+
+function ConversationCta({ className }: { className?: string }) {
+  return (
+    <JoinModal intent="quote">
+      <button type="button" className={cn("group relative inline-flex items-center", className)}>
+        <span className="absolute inset-y-0 right-0 w-[calc(100%-1.5rem)] rounded-xl bg-cta" />
+        <span className="relative z-10 rounded-xl bg-neutral-50 px-5 py-3 text-sm font-medium text-neutral-950">
+          Start a conversation
+        </span>
+        <span className="relative z-10 -left-px flex size-10 items-center justify-center rounded-xl text-neutral-950">
+          <ArrowDownRight
+            className="size-4 transition-transform duration-300 group-hover:-rotate-45"
+            aria-hidden="true"
+          />
+        </span>
+      </button>
+    </JoinModal>
+  )
+}
 
 export function SiteHeader() {
+  const [open, setOpen] = useState(false)
+
   return (
     <header
       id="top"
-      className="sticky top-0 z-30 border-b border-neutral-800 bg-neutral-950/95 text-white backdrop-blur-md"
+      className={cn(
+        "site-header-enter fixed top-2.5 left-1/2 z-50 w-full max-w-5xl rounded-b-4xl bg-neutral-950",
+        "max-[1100px]:max-w-2xl max-[850px]:top-0 max-[850px]:left-0 max-[850px]:right-0",
+        "max-[850px]:max-w-none max-[850px]:overflow-hidden max-[850px]:rounded-none max-[850px]:rounded-b-4xl"
+      )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3 lg:px-10">
+      <div className="flex h-20 items-center justify-between px-4 max-[850px]:h-16 max-[850px]:px-6">
         <a
           href="#top"
-          className="inline-flex items-center gap-3 transition-opacity hover:opacity-80"
+          className="ml-4 flex items-center gap-2 max-[850px]:ml-0"
           aria-label="Shared Creatives Collective — back to top"
+          onClick={() => setOpen(false)}
         >
-          <Logo className="inline-flex items-center gap-3" />
+          <Logo className="inline-flex items-center gap-2" />
         </a>
 
-        <nav aria-label="Primary" className="flex items-center gap-3 sm:gap-5">
-          <a
-            href="#pricing"
-            className="font-mono text-[0.65rem] tracking-[0.14em] text-neutral-300 uppercase transition-colors hover:text-white sm:text-xs"
-          >
-            Pricing
-          </a>
-
-          <JoinModal intent="quote">
-            <button
-              type="button"
-              className={cn(
-                "inline-flex min-h-10 items-center justify-center border border-cta bg-cta px-3 sm:min-h-11 sm:px-4",
-                "font-mono text-[0.65rem] tracking-[0.12em] text-neutral-950 uppercase transition-colors",
-                "hover:border-white hover:bg-white sm:text-xs"
-              )}
+        <nav aria-label="Primary" className="flex items-center gap-1 max-[850px]:hidden">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-4 py-2 text-sm font-medium text-neutral-50/80 transition-colors hover:bg-white/5 hover:text-neutral-50 max-[1100px]:px-3"
             >
-              <span className="sm:hidden">Talk</span>
-              <span className="hidden sm:inline">Start a conversation</span>
-            </button>
-          </JoinModal>
-
-          <ThemeSlider />
+              {link.label}
+            </a>
+          ))}
         </nav>
+
+        <div className="flex items-center gap-3 max-[850px]:hidden">
+          <a
+            href="#work"
+            className="text-sm font-medium text-neutral-50/80 transition-colors hover:text-neutral-50"
+          >
+            See work
+          </a>
+          <ThemeToggle />
+          <ConversationCta />
+        </div>
+
+        <button
+          type="button"
+          className="hidden size-10 items-center justify-center max-[850px]:flex"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? <X className="size-5 text-neutral-50" /> : <Menu className="size-5 text-neutral-50" />}
+        </button>
       </div>
+
+      <div className={cn("border-t border-white/10 px-6 pt-2 pb-6", open ? "max-[850px]:block" : "hidden")}>
+        <nav aria-label="Mobile" className="flex flex-col gap-1">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-xl px-3 py-3 text-sm font-medium text-neutral-50/90 transition-colors hover:bg-white/5"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <ThemeToggle />
+          <ConversationCta />
+        </div>
+      </div>
+
+      <CornerFillet side="left" />
+      <CornerFillet side="right" />
     </header>
   )
 }
