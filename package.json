@@ -1,5 +1,5 @@
 {
-  "name": "next-enterprise",
+  "name": "sharedcreatives",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -86,7 +86,6 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
     "@vitest/ui": "^4.1.12",
-    "all-contributors-cli": "^7.0.3",
     "cross-env": "^7.0.3",
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
