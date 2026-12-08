@@ -11,7 +11,7 @@
  *   HOSTINGER_NODE_VERSION – 18 | 20 | 22 | 24 (default 22)
  *   DEPLOY_MESSAGE         – deployment history label
  */
-import { createReadStream, mkdtempSync, statSync } from "node:fs"
+import { mkdtempSync, readFileSync, statSync } from "node:fs"
 import { rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -138,22 +138,34 @@ async function uploadArchive(archivePath, size) {
     throw new Error(`TUS create failed: ${create.status} ${await create.text()}`)
   }
 
+  // Buffer the archive instead of streaming. Node fetch + createReadStream can
+  // report 204 while Hostinger receives an empty/truncated body, which then
+  // fails the Node.js build with no logs and no package.json.
+  const body = readFileSync(archivePath)
+  if (body.byteLength !== size) {
+    throw new Error(`Archive size mismatch: expected ${size}, read ${body.byteLength}`)
+  }
+
   const patch = await fetch(dest, {
     method: "PATCH",
     headers: {
       ...headers,
       "Content-Type": "application/offset+octet-stream",
       "Upload-Offset": "0",
+      "Content-Length": String(body.byteLength),
     },
-    // Node.js fetch needs duplex when streaming a request body.
-    body: createReadStream(archivePath),
-    duplex: "half",
+    body,
   })
   if (patch.status !== 204 && patch.status !== 200) {
     throw new Error(`TUS upload failed: ${patch.status} ${await patch.text()}`)
   }
 
-  console.log(`Uploaded ${ARCHIVE_NAME} to ${domain}`)
+  const offset = Number(patch.headers.get("Upload-Offset") || "0")
+  if (offset !== size) {
+    throw new Error(`TUS upload incomplete: Upload-Offset ${offset}, expected ${size}`)
+  }
+
+  console.log(`Uploaded ${ARCHIVE_NAME} to ${domain} (${(size / 1024 / 1024).toFixed(2)} MB)`)
 }
 
 async function startBuild() {
@@ -168,7 +180,7 @@ async function startBuild() {
   const settings = {
     node_version: nodeVersion || detected.node_version || 22,
     app_type: detected.app_type || "next",
-    root_directory: detected.root_directory || ".",
+    root_directory: detected.root_directory || null,
     output_directory: detected.output_directory ?? ".next",
     build_script: detected.build_script || "build",
     package_manager: detected.package_manager || "pnpm",
