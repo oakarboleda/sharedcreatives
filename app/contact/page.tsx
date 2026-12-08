@@ -38,7 +38,7 @@ export default function ContactPage() {
             </a>
             <p className="text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
               Prefer the homepage form? Use{" "}
-              <Link href="/#contact" className="underline underline-offset-4 transition-colors hover:text-accent">
+              <Link href="/#contact" className="hover:text-accent underline underline-offset-4 transition-colors">
                 Start a conversation
               </Link>{" "}
               to open a quote request from your email client.
@@ -47,11 +47,11 @@ export default function ContactPage() {
 
           <p className="mt-10 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
             Looking for context first? Read{" "}
-            <Link href="/about" className="underline underline-offset-4 transition-colors hover:text-accent">
+            <Link href="/about" className="hover:text-accent underline underline-offset-4 transition-colors">
               about the collective
             </Link>{" "}
             or browse{" "}
-            <Link href="/#pricing" className="underline underline-offset-4 transition-colors hover:text-accent">
+            <Link href="/#pricing" className="hover:text-accent underline underline-offset-4 transition-colors">
               typical pricing ranges
             </Link>
             .

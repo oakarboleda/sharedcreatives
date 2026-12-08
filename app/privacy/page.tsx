@@ -45,8 +45,10 @@ export default function PrivacyPage() {
       <p>
         When the Site is hosted (for example on a cloud host), the host and related infrastructure may automatically
         process technical data such as IP address, request timestamps, user agent, requested URLs, and diagnostic
-        telemetry needed to operate and secure the service. Exact processors depend on the production host and are not
-        fully determined until deployment is finalized.
+        telemetry needed to operate and secure the service. Exact processors depend on the production host. When
+        application performance monitoring is enabled, the Site may send server-side operational telemetry (for example
+        request timing, error traces, and host metrics) to a processor such as New Relic. That monitoring is configured
+        on the server only; this Site does not load a New Relic browser or session-replay agent as of this notice.
       </p>
 
       <h2>Cookies and similar technologies</h2>

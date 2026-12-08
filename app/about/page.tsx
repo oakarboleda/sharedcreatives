@@ -64,7 +64,7 @@ export default function AboutPage() {
 
           <p className="mt-12 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
             Ready to talk?{" "}
-            <Link href="/contact" className="underline underline-offset-4 transition-colors hover:text-accent">
+            <Link href="/contact" className="hover:text-accent underline underline-offset-4 transition-colors">
               Contact us
             </Link>{" "}
             or email{" "}

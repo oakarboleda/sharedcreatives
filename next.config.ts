@@ -1,14 +1,23 @@
 import { type NextConfig } from "next"
+import { createRequire } from "node:module"
 
 // Importing env validates environment variables at build and start time.
 import "./env.mjs"
+
+const require = createRequire(import.meta.url)
+const nrExternals = require("newrelic/load-externals") as (config: {
+  target?: string | string[]
+  externals?: unknown
+}) => void
 
 const config: NextConfig = {
   reactStrictMode: true,
   cacheComponents: true,
   partialPrefetching: true,
+  // Keep the New Relic agent out of the server component bundle.
+  serverExternalPackages: ["newrelic"],
   // Hostinger build servers block Turbopack's PostCSS child-process IPC;
-  // worker threads avoid that path when Turbopack is used (e.g. local `next dev`).
+  // worker threads avoid that path when Turbopack is used (e.g. local `next` `dev`).
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
   },
@@ -16,6 +25,10 @@ const config: NextConfig = {
     fetches: {
       fullUrl: true,
     },
+  },
+  webpack: (webpackConfig) => {
+    nrExternals(webpackConfig)
+    return webpackConfig
   },
   rewrites: async () => [
     { source: "/healthz", destination: "/api/health" },

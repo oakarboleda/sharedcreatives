@@ -27,7 +27,7 @@ export function SiteFooter() {
           </p>
           <a
             href={`mailto:${SITE.email}`}
-            className="mt-5 inline-block font-mono text-sm tracking-[0.08em] text-neutral-300 transition-colors hover:text-cta"
+            className="hover:text-cta mt-5 inline-block font-mono text-sm tracking-[0.08em] text-neutral-300 transition-colors"
           >
             {SITE.email}
           </a>
@@ -39,7 +39,7 @@ export function SiteFooter() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="font-mono text-sm tracking-[0.14em] text-neutral-300 uppercase transition-colors hover:text-cta"
+                  className="hover:text-cta font-mono text-sm tracking-[0.14em] text-neutral-300 uppercase transition-colors"
                 >
                   {link.label}
                 </Link>
@@ -58,7 +58,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-mono text-xs tracking-[0.14em] text-neutral-400 uppercase transition-colors hover:text-cta"
+                    className="hover:text-cta font-mono text-xs tracking-[0.14em] text-neutral-400 uppercase transition-colors"
                   >
                     {link.label}
                   </Link>
