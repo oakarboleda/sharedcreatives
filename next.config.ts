@@ -7,6 +7,11 @@ const config: NextConfig = {
   reactStrictMode: true,
   cacheComponents: true,
   partialPrefetching: true,
+  // Hostinger build servers block Turbopack's PostCSS child-process IPC;
+  // worker threads avoid that path when Turbopack is used (e.g. local `next dev`).
+  experimental: {
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   logging: {
     fetches: {
       fullUrl: true,
