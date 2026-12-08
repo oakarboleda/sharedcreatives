@@ -31,6 +31,21 @@ Useful scripts:
 | `pnpm build` | Production build |
 | `pnpm gen feature <name>` | Scaffold a feature folder |
 
+## Deploy (Hostinger)
+
+Pushing to `main` runs [`.github/workflows/deploy-hostinger.yml`](.github/workflows/deploy-hostinger.yml), which uploads the source archive to Hostinger and starts a Node.js (Next.js + pnpm) build on the server.
+
+Add these in the GitHub repo (**Settings → Secrets and variables → Actions**):
+
+| Name | Type | Value |
+| --- | --- | --- |
+| `HOSTINGER_API_TOKEN` | Secret | hPanel → Profile → API |
+| `HOSTINGER_USERNAME` | Secret | Hosting account username (e.g. `u123456789`) |
+| `HOSTINGER_DOMAIN` | Secret | Website domain (e.g. `sharedcreatives.com`) |
+| `HOSTINGER_NODE_VERSION` | Variable (optional) | `22` (default) or `24` |
+
+The website must already exist on a Hostinger plan that supports Node.js apps (Business / Cloud). The workflow overwrites that site’s contents on each deploy.
+
 ## Attribution
 
 This project started from [Blazity’s next-enterprise](https://github.com/Blazity/next-enterprise) boilerplate (MIT). See `LICENSE` for the copyright notice that must be preserved.
