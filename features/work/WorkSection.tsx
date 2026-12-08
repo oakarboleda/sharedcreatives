@@ -4,24 +4,24 @@ import { useAnimeScrollScope } from "@/lib/use-anime-scroll-scope"
 
 const projects = [
   {
-    title: "Atlas Studio Rebrand",
-    discipline: "Identity",
+    title: "Skater Stats",
+    discipline: "Product · Sports data",
     year: "2026",
   },
   {
-    title: "Northline Campaign",
-    discipline: "Motion",
+    title: "Verfico",
+    discipline: "Product · Workforce",
+    year: "2026",
+  },
+  {
+    title: "We Bug Out",
+    discipline: "Product · E-commerce",
     year: "2025",
   },
   {
-    title: "Harbor Editorial System",
-    discipline: "Design systems",
+    title: "2 UR Table",
+    discipline: "Product · Food delivery",
     year: "2025",
-  },
-  {
-    title: "Kinetic Product Film",
-    discipline: "Film",
-    year: "2024",
   },
 ] as const
 

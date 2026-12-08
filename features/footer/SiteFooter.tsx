@@ -3,7 +3,7 @@ const links = [
   { href: "#work", label: "Work" },
   { href: "#pricing", label: "Pricing" },
   { href: "#faq", label: "FAQ" },
-  { href: "#join", label: "Join" },
+  { href: "#contact", label: "Contact" },
 ] as const
 
 export function SiteFooter() {

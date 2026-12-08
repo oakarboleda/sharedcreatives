@@ -7,29 +7,29 @@ import { useAnimeScrollScope } from "@/lib/use-anime-scroll-scope"
 
 const faqs = [
   {
-    question: "Who is the collective for?",
+    question: "Who do you work with?",
     answer:
-      "Independent creatives, small studios, and leads who want shared projects without giving up ownership of their contribution.",
+      "Product and marketing leaders who need senior engineers, designers, and architects on the work — not a junior bench or a vibe-coded throwaway.",
   },
   {
-    question: "How does profit sharing work?",
+    question: "How do engagements start?",
     answer:
-      "Each project defines a pool up front. Contributors receive a share based on role and hours, paid when the client pays — no deferred mystery math.",
+      "A short discovery call to lock scope, risk, and roster. You get a clear timeline and budget range before we start building.",
   },
   {
-    question: "Do I need a portfolio to join?",
+    question: "Single project or recurring support?",
     answer:
-      "Yes. We review recent work and collaboration style. Membership is invitation-based so the roster stays sharp and accountable.",
+      "Both. Scoped builds when you need a launch, slice, or rebuild. Monthly retainers when the roadmap keeps moving and you want the same seniors on call.",
   },
   {
-    question: "Can I keep client work outside the collective?",
+    question: "Who actually does the work?",
     answer:
-      "Absolutely. Shared Creatives is an opt-in layer for projects you want to run together — your solo practice stays yours.",
+      "People with 15+ years shipping production software. Architecture, design, and engineering stay with named seniors — no bait-and-switch staffing.",
   },
   {
-    question: "What happens after I request an invite?",
+    question: "What happens after I request a quote?",
     answer:
-      "We review your note, schedule a short conversation, and place you on the next open cohort if it's a fit.",
+      "A lead reviews your note, follows up within a few business days, and schedules a scoping conversation if we’re the right fit.",
   },
 ] as const
 
@@ -78,10 +78,10 @@ export function FaqSection() {
             id="faq-heading"
             className="faq-intro mt-5 font-heading text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Questions before you join.
+            Questions before you start.
           </h2>
           <p className="faq-intro mt-6 max-w-2xl text-lg leading-relaxed text-neutral-700 text-pretty sm:text-xl dark:text-neutral-300">
-            Clear answers on membership, money, and how collaboration works day to day.
+            How we engage, who ships the work, and what happens after you reach out.
           </p>
         </div>
 
