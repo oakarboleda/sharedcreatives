@@ -57,9 +57,9 @@ Server-side APM only (no browser agent). The agent stays off unless `NEW_RELIC_L
 | ----------------------- | ------------------------------------------- |
 | `NEW_RELIC_LICENSE_KEY` | Your New Relic ingest license key           |
 | `NEW_RELIC_APP_NAME`    | `sharedcreatives` (or another display name) |
-| `NODE_OPTIONS`          | `-r newrelic`                               |
+| `NODE_OPTIONS`          | `--require=newrelic`                        |
 
-`pnpm start` already sets `NODE_OPTIONS=-r newrelic`. Setting it in Hostinger env covers hosts that invoke `next start` directly.
+`pnpm start` already sets `NODE_OPTIONS=--require=newrelic`. Setting it in Hostinger env covers hosts that invoke `next start` directly. Use the `=` form; Node rejects `-r` inside `NODE_OPTIONS`.
 
 3. Redeploy or restart the Node app after saving env vars.
 4. Optional: add New Relic **Synthetics** checks for `https://sharedcreatives.com/` and `https://sharedcreatives.com/api/health`.

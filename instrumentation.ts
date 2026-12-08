@@ -10,5 +10,7 @@ export async function register() {
     return
   }
 
-  await import("newrelic")
+  // Keep the agent out of webpack/Turbopack graphs. Bundling it pulls in
+  // subscribers/* via a dynamic require (including README.md) and native deps.
+  await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ "newrelic")
 }

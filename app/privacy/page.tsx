@@ -57,20 +57,22 @@ export default function PrivacyPage() {
       </p>
       <h3>Analytics (optional)</h3>
       <p>
-        After you Accept analytics cookies, the Site loads Google Tag Manager (container <code>GTM-5HTSXG6Q</code>),
-        which may load Google Analytics measurement tags. Those technologies can process device and usage data such as
-        approximate location derived from IP, device/browser type, pages viewed, and similar measurement signals. We use
-        this only to understand Site traffic and improve the marketing Site—not for advertising or remarketing. Google
-        LLC and, where applicable, Google Ireland Limited act as processors for this measurement. Data may be processed
-        in the United States or other countries where Google operates.
+        When analytics is enabled for this Site, Google Tag Manager (container <code>GTM-5HTSXG6Q</code>) loads with
+        Google Consent Mode defaults that deny analytics and advertising storage. After you Accept, Consent Mode is
+        updated so Google Analytics measurement tags may set cookies and process device and usage data such as
+        approximate location derived from IP, device/browser type, pages viewed, and similar measurement signals. If you
+        Reject (or have not chosen yet), analytics storage stays denied. We use this only to understand Site traffic and
+        improve the marketing Site—not for advertising or remarketing. Google LLC and, where applicable, Google Ireland
+        Limited act as processors for this measurement. Data may be processed in the United States or other countries
+        where Google operates.
       </p>
 
       <h2>Cookies and similar technologies</h2>
       <p>
-        Functional theme preference does not require consent. Optional analytics technologies load only after you
-        Accept. If you Reject, or before you choose, Google Tag Manager and Google Analytics scripts do not load.
-        Advertising storage remains denied. You can change your choice later using Cookie settings in the Site footer
-        (shown when analytics is enabled) or by clearing this Site&apos;s data in your browser.
+        Functional theme preference does not require consent. The Google Tag Manager script may load so the tag can be
+        present on the page, but analytics cookies and storage remain off until you Accept (Consent Mode). Advertising
+        storage remains denied. You can change your choice later using Cookie settings in the Site footer (shown when
+        analytics is enabled) or by clearing this Site&apos;s data in your browser.
       </p>
       <p>Inventory of cookies and similar technologies:</p>
       <ul>

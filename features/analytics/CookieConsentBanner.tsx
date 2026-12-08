@@ -47,6 +47,8 @@ export function CookieConsentBanner({ gtmId }: CookieConsentBannerProps) {
   useEffect(() => {
     if (consent === "granted") {
       updateGoogleConsent("granted")
+    } else if (consent === "denied") {
+      updateGoogleConsent("denied")
     }
   }, [consent])
 
@@ -60,7 +62,7 @@ export function CookieConsentBanner({ gtmId }: CookieConsentBannerProps) {
 
   return (
     <>
-      <GoogleTagManager gtmId={gtmId} enabled={consent === "granted"} />
+      <GoogleTagManager gtmId={gtmId} />
       {showBanner ? (
         <div
           role="dialog"
@@ -75,8 +77,8 @@ export function CookieConsentBanner({ gtmId }: CookieConsentBannerProps) {
                 Analytics cookies
               </p>
               <p id="cookie-consent-desc" className="mt-2 text-sm leading-relaxed text-neutral-400">
-                We use Google Tag Manager to load Google Analytics only if you accept. This helps us understand traffic
-                on this Site. Advertising cookies stay off. Read the{" "}
+                We load Google Tag Manager so measurement can work after you choose. Analytics storage stays off until
+                you Accept; advertising cookies stay off. Read the{" "}
                 <Link href="/privacy" className="hover:text-cta text-neutral-300 underline underline-offset-2">
                   Privacy Notice
                 </Link>{" "}

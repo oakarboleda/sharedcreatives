@@ -4,17 +4,14 @@ import Script from "next/script"
 
 type GoogleTagManagerProps = {
   gtmId: string
-  enabled: boolean
 }
 
 /**
- * Loads the GTM container only after analytics consent is granted.
+ * Loads GTM whenever the container ID is configured. Consent Mode (defaults denied)
+ * keeps analytics storage off until the visitor Accepts — required for Google tag
+ * detection while staying EU/UK-ready.
  */
-export function GoogleTagManager({ gtmId, enabled }: GoogleTagManagerProps) {
-  if (!enabled) {
-    return null
-  }
-
+export function GoogleTagManager({ gtmId }: GoogleTagManagerProps) {
   return (
     <Script id="gtm" strategy="afterInteractive">{`
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

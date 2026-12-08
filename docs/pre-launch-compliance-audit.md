@@ -68,7 +68,7 @@ Previously the form called `preventDefault` and showed a fake “received” sta
 ### Clean-browser verification checklist (manual)
 
 - [ ] Fresh profile without `NEXT_PUBLIC_GTM_ID`: no GTM, no cookie banner
-- [ ] With GTM ID: banner before Accept; Reject → no `gtm.js`; Accept → `gtm.js` loads
+- [ ] With GTM ID: `gtm.js` present; banner before Accept; Reject keeps Consent Mode denied; Accept grants analytics_storage
 - [ ] Toggle theme → `scc-theme` in local storage
 - [ ] Submit inquiry → mail client opens; no XHR/fetch of PII to first-party API
 - [ ] `/privacy` and `/terms` reachable from footer; Cookie settings when GTM enabled
@@ -82,7 +82,7 @@ Previously the form called `preventDefault` and showed a fake “received” sta
 
 - Draft Privacy Notice at `/privacy` (counsel review required) — updated for GTM/GA and consent (December 8, 2026)
 - Cookie / similar-tech inventory: theme + consent localStorage; GA cookies only after Accept
-- **Consent banner:** implemented in `features/analytics` — GTM blocked until Accept; Reject / Cookie settings withdraw
+- **Consent banner:** implemented in `features/analytics` — GTM loads with Consent Mode denied until Accept; Reject / Cookie settings withdraw
 - **GPC / sale opt-out:** Site does not sell or share for cross-context behavioral advertising; analytics is opt-in only
 - Keep GTM container analytics-only; adding ads tags requires revisiting consent categories
 
