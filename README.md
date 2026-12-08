@@ -33,7 +33,7 @@ Useful scripts:
 
 ## Deploy (Hostinger)
 
-Pushing to `main` runs [`.github/workflows/deploy-hostinger.yml`](.github/workflows/deploy-hostinger.yml), which uploads the source archive to Hostinger and starts a Node.js (Next.js + pnpm) build on the server.
+Pushing to `main` runs [`.github/workflows/deploy-hostinger.yml`](.github/workflows/deploy-hostinger.yml). It uploads source to Hostinger; the server runs the normal Next.js pipeline — install deps, `pnpm build` (`next build`), then start the app. No separate static export.
 
 Add these in the GitHub repo (**Settings → Secrets and variables → Actions**):
 

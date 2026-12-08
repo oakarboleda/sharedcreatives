@@ -157,15 +157,34 @@ async function uploadArchive(archivePath, size) {
 }
 
 async function startBuild() {
-  const build = await api(`/hosting/v1/accounts/${encodeURIComponent(username)}/websites/${encodeURIComponent(domain)}/nodejs/builds`, {
+  const account = encodeURIComponent(username)
+  const site = encodeURIComponent(domain)
+
+  // Let Hostinger read package.json — for this app that means Next.js + `pnpm build` (`next build`).
+  const detected = await api(
+    `/hosting/v1/accounts/${account}/websites/${site}/nodejs/builds/settings/from-archive`,
+    {
+      method: "POST",
+      body: { archive_path: ARCHIVE_NAME },
+    }
+  )
+
+  const settings = {
+    node_version: nodeVersion || detected.node_version || 22,
+    app_type: detected.app_type || "next",
+    root_directory: detected.root_directory || ".",
+    output_directory: detected.output_directory ?? ".next",
+    build_script: detected.build_script || "build",
+    package_manager: detected.package_manager || "pnpm",
+    entry_file: detected.entry_file ?? null,
+  }
+
+  console.log("Build settings:", JSON.stringify(settings))
+
+  const build = await api(`/hosting/v1/accounts/${account}/websites/${site}/nodejs/builds`, {
     method: "POST",
     body: {
-      node_version: nodeVersion,
-      app_type: "next",
-      root_directory: ".",
-      output_directory: ".next",
-      build_script: "build",
-      package_manager: "pnpm",
+      ...settings,
       source_type: "archive",
       source_options: {
         archive_path: ARCHIVE_NAME,
@@ -179,7 +198,7 @@ async function startBuild() {
     throw new Error(`Build started but no uuid returned: ${JSON.stringify(build)}`)
   }
 
-  console.log(`Build started: ${uuid}`)
+  console.log(`Build started: ${uuid} (install → ${settings.package_manager} ${settings.build_script} → start)`)
   return uuid
 }
 
