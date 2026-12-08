@@ -24,8 +24,8 @@ export default function ContactPage() {
             Start a conversation
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-pretty text-neutral-700 dark:text-neutral-300">
-            Tell us what you need shipped. We’ll match senior engineers, designers, and architects to the project and
-            follow up with a clear path forward.
+            Tell us what you need to build, secure, modernize, or maintain. We’ll follow up with a clear path forward —
+            whether you are starting from scratch or turning an AI prototype into production-ready software.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 border border-neutral-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900">
@@ -48,7 +48,7 @@ export default function ContactPage() {
           <p className="mt-10 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
             Looking for context first? Read{" "}
             <Link href="/about" className="hover:text-accent underline underline-offset-4 transition-colors">
-              about the collective
+              about our approach
             </Link>{" "}
             or browse{" "}
             <Link href="/#pricing" className="hover:text-accent underline underline-offset-4 transition-colors">

@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site"
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "/#why", label: "Why" },
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div className="max-w-md">
           <p className="font-heading text-2xl tracking-tight sm:text-3xl">{SITE.name}</p>
           <p className="mt-3 text-base leading-relaxed text-neutral-400">
-            Profit for all. Software and product work by people who share the upside of what they ship.
+            AI can write code. We engineer software — and we use AI to support people, not replace them.
           </p>
           <a
             href={`mailto:${SITE.email}`}

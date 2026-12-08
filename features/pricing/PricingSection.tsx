@@ -57,11 +57,11 @@ export function PricingSection() {
             id="pricing-heading"
             className="pricing-intro font-heading mt-5 text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Software built by people who have shipped for 15+ years.
+            Engineering for software you can rely on.
           </h2>
           <p className="pricing-intro mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-700 sm:text-xl dark:text-neutral-300">
-            Companies come to us when they need real engineers, designers, and architects — not a vibe-coded site that
-            becomes a liability. We price to your needs, and we still give you clear timelines and budgets up front.
+            Build, secure, modernize, or maintain — we price to your needs and still give you clear timelines and budgets
+            up front, whether you are starting fresh or hardening an AI-generated prototype.
           </p>
         </div>
 

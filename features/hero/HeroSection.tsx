@@ -35,13 +35,13 @@ export function HeroSection() {
         </p>
         <h1
           id="hero-heading"
-          className="font-heading mt-5 max-w-[18ch] text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl"
+          className="font-heading mt-5 max-w-[20ch] text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl"
         >
-          Software you can stand behind.
+          AI can write code. We engineer software.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-neutral-300 sm:text-lg">
-          Senior engineers, designers, and architects — 15+ years in — building durable product work for companies that
-          refuse to ship vibe-coded liability.
+          We help businesses build, secure, modernize and maintain software — from greenfield and existing apps to
+          turning AI-generated prototypes into production-ready products.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <JoinModal intent="quote">

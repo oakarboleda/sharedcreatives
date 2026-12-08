@@ -1,6 +1,6 @@
 # Shared Creatives Collective
 
-Marketing site for Shared Creatives Collective — a senior collective of engineers, designers, and architects (15+ years) building durable software for companies that need production-ready work, not vibe-coded liability.
+Marketing site for Shared Creatives Collective — AI can write code; we engineer software. We help businesses build, secure, modernize, and maintain reliable software, including turning AI-generated prototypes into production-ready products.
 
 ## Stack
 
@@ -56,7 +56,7 @@ Server-side APM only (no browser agent). The agent stays off unless `NEW_RELIC_L
 | Key                     | Value                                       |
 | ----------------------- | ------------------------------------------- |
 | `NEW_RELIC_LICENSE_KEY` | Your New Relic ingest license key           |
-| `NEW_RELIC_APP_NAME`    | `sharedcreatives` (or another display name) |
+| `NEW_RELIC_APP_NAME`    | `Shared Creatives` (or another display name) |
 | `NODE_OPTIONS`          | `--require=newrelic`                        |
 
 `pnpm start` already sets `NODE_OPTIONS=--require=newrelic`. Setting it in Hostinger env covers hosts that invoke `next start` directly. Use the `=` form; Node rejects `-r` inside `NODE_OPTIONS`.

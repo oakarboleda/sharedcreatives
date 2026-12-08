@@ -12,7 +12,7 @@ import { ThemeToggle } from "./ThemeToggle"
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "/#why", label: "Why" },
+  { href: "/#services", label: "Services" },
   { href: "/#work", label: "Work" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
@@ -40,12 +40,17 @@ function CornerFillet({ side }: { side: "left" | "right" }) {
 function ConversationCta({ className }: { className?: string }) {
   return (
     <JoinModal intent="quote">
-      <button type="button" className={cn("group relative inline-flex items-center", className)}>
-        <span className="bg-cta absolute inset-y-0 right-0 w-[calc(100%-1.5rem)] rounded-xl" />
-        <span className="relative z-10 rounded-xl bg-neutral-50 px-5 py-3 text-sm font-medium text-neutral-950">
+      <button
+        type="button"
+        className={cn(
+          "group bg-cta inline-flex h-11 max-w-full items-stretch rounded-xl p-1 text-neutral-950",
+          className
+        )}
+      >
+        <span className="flex min-w-0 flex-1 items-center rounded-lg bg-neutral-50 px-4 text-left text-sm font-medium">
           Start a conversation
         </span>
-        <span className="relative -left-px z-10 flex size-10 items-center justify-center rounded-xl text-neutral-950">
+        <span className="flex aspect-square h-full shrink-0 items-center justify-center">
           <ArrowDownRight
             className="size-4 transition-transform duration-300 group-hover:-rotate-45"
             aria-hidden="true"
@@ -124,9 +129,9 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="mt-4 flex items-center justify-between gap-3">
+        <div className="mt-4 flex items-center gap-3">
           <ThemeToggle />
-          <ConversationCta />
+          <ConversationCta className="min-w-0 flex-1" />
         </div>
       </div>
 

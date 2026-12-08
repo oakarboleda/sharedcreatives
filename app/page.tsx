@@ -15,7 +15,7 @@ import { SITE } from "@/lib/site"
 export const metadata: Metadata = {
   title: "Shared Creatives Collective: Profit for All",
   description:
-    "Senior engineers, designers, and architects building durable product and platform work. Typical project ranges and month-to-month support — start a conversation at hello@sharedcreatives.com.",
+    "AI can write code. We engineer software. Build, secure, modernize, and maintain — including turning AI-generated prototypes into production-ready products. Start at hello@sharedcreatives.com.",
   alternates: {
     canonical: "/",
   },

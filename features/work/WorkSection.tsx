@@ -68,8 +68,8 @@ export function WorkSection() {
             Selected work.
           </h2>
           <p className="work-intro mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-300 sm:text-xl">
-            A sample of product and platform work delivered with Shared Creatives contributors. Client naming and case
-            detail are subject to permission.
+            A sample of software we have engineered for production. Client naming and case detail are subject to
+            permission.
           </p>
         </div>
 

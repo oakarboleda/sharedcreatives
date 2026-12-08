@@ -5,17 +5,18 @@ export const SITE = {
   legalName: "Shared Creatives Collective",
   url: SITE_URL,
   email: "hello@sharedcreatives.com",
-  tagline: "Profit for all.",
+  tagline: "AI can write code. We engineer software.",
   description:
-    "Senior engineers, designers, and architects building durable product and platform work for companies that need software they can stand behind.",
+    "We help businesses build, secure, modernize and maintain software — from greenfield and existing apps to turning AI-generated prototypes into production-ready products.",
   shortDescription:
-    "Senior engineers, designers, and architects — 15+ years in — building durable product work for companies that refuse to ship vibe-coded liability.",
+    "AI can write code. We engineer software. We help businesses build, secure, modernize and maintain reliable software.",
 } as const
 
 export const SITE_PAGES = [
-  { path: "/", title: "Home", summary: "Overview of Shared Creatives Collective services and positioning." },
-  { path: "/about", title: "About", summary: "Who we are and why we structure work around shared upside." },
+  { path: "/", title: "Home", summary: "Overview of Shared Creatives Collective software engineering services." },
+  { path: "/about", title: "About", summary: "How we engineer software and use AI to support people, not replace them." },
   { path: "/contact", title: "Contact", summary: "How to start a conversation or email the collective." },
+  { path: "/#services", title: "Services", summary: "Build, secure, modernize, and maintain — including AI prototypes to production." },
   { path: "/#pricing", title: "Pricing", summary: "Typical project budgets and month-to-month support ranges." },
   { path: "/#faq", title: "FAQ", summary: "How engagements start, who ships the work, and our AI approach." },
   { path: "/privacy", title: "Privacy Notice", summary: "How the marketing site handles information." },

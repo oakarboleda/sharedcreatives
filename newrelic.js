@@ -8,7 +8,7 @@
  * @see https://docs.newrelic.com/docs/apm/agents/nodejs-agent/extend-your-instrumentation/nextjs-instrumentation/
  */
 exports.config = {
-  app_name: [process.env.NEW_RELIC_APP_NAME || "sharedcreatives"],
+  app_name: [process.env.NEW_RELIC_APP_NAME || "Shared Creatives"],
   license_key: process.env.NEW_RELIC_LICENSE_KEY || "",
   agent_enabled: Boolean(process.env.NEW_RELIC_LICENSE_KEY),
   logging: {

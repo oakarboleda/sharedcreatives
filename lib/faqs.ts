@@ -14,7 +14,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Who do you work with?",
     paragraphs: [
-      "Product and marketing leaders who need senior engineers, designers, and architects on the work — not a junior bench or a vibe-coded throwaway.",
+      "Businesses that need software engineered for production — whether they are starting from scratch, maintaining an existing application, or turning an AI-generated prototype into something reliable.",
     ],
   },
   {
@@ -26,13 +26,13 @@ export const faqs: FaqItem[] = [
   {
     question: "Single project or recurring support?",
     paragraphs: [
-      "Both. Scoped builds when you need a launch, slice, or rebuild. Monthly retainers when the roadmap keeps moving and you want the same seniors on call.",
+      "Both. Scoped builds when you need to launch, modernize, or harden a product. Monthly retainers when you need ongoing engineering to build, secure, and maintain what you already ship.",
     ],
   },
   {
     question: "Who actually does the work?",
     paragraphs: [
-      "People with 15+ years shipping production software. Architecture, design, and engineering stay with named seniors — no bait-and-switch staffing.",
+      "Experienced engineers who own architecture, security, and delivery. AI can accelerate the work; people remain responsible for making software reliable.",
     ],
   },
   {
@@ -44,32 +44,32 @@ export const faqs: FaqItem[] = [
   {
     question: "What is your approach to artificial intelligence?",
     paragraphs: [
-      "At Shared Creatives, we believe artificial intelligence should empower people, not replace them.",
-      "We embrace AI as a tool to reduce repetitive work, accelerate development, improve accessibility, and create more opportunities for meaningful human work.",
-      "Our vision is rooted in the belief that technological progress should benefit the people who build and use technology, not come at their expense.",
-      "Whether we're using AI in our development process or integrating it into your software, our goal is to build technology that works for people, not against them.",
+      "We use AI to support people, not replace them.",
+      "AI can write code. We engineer software — reviewing, securing, and hardening what ships so it holds up in production.",
+      "We use AI to reduce repetitive work and move faster, then apply human judgment for architecture, security, testing, and quality.",
+      "Whether we use AI in our process or help you productionize an AI-generated prototype, the goal is reliable software that works for your business.",
     ],
-    introBeforeBullets: "We approach AI integration with a commitment to:",
+    introBeforeBullets: "We approach AI with a commitment to:",
     bullets: [
       {
-        label: "Human-centered development",
-        text: "People remain responsible for decisions, creativity, and quality.",
+        label: "Human-centered engineering",
+        text: "People remain responsible for decisions, security, and quality.",
       },
       {
         label: "Responsible implementation",
         text: "Privacy, security, transparency, and ethical considerations guide how we use AI.",
       },
       {
-        label: "Worker empowerment",
-        text: "We prioritize supporting workers rather than displacing them.",
+        label: "Production readiness",
+        text: "AI-assisted or AI-generated work is reviewed, tested, and hardened before it ships.",
       },
       {
         label: "Human oversight",
-        text: "AI-generated work is subject to human review, testing, and validation.",
+        text: "AI output is subject to engineering review, testing, and validation.",
       },
       {
-        label: "Shared prosperity",
-        text: "The benefits of technological advancement should be shared, not concentrated.",
+        label: "Support, not replacement",
+        text: "AI supports the people building and running software — it does not replace them.",
       },
     ],
   },

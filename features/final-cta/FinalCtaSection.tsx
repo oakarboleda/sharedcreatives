@@ -38,11 +38,11 @@ export function FinalCtaSection() {
           id="final-cta-heading"
           className="final-cta-item font-heading max-w-4xl text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-7xl"
         >
-          Ready to build something you can stand behind?
+          Ready to engineer software you can rely on?
         </h2>
         <p className="final-cta-item max-w-2xl text-lg leading-relaxed text-pretty text-neutral-300 sm:text-xl">
-          Tell us what you need shipped. We’ll match senior engineers, designers, and architects to the project and
-          follow up with a clear path forward — or email{" "}
+          Tell us what you need to build, secure, modernize, or maintain. We’ll follow up with a clear path forward — or
+          email{" "}
           <a
             href="mailto:hello@sharedcreatives.com"
             className="hover:decoration-cta text-white underline decoration-neutral-500 underline-offset-4 transition-colors"

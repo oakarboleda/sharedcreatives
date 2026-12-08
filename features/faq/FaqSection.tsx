@@ -53,10 +53,10 @@ export function FaqSection() {
             id="faq-heading"
             className="faq-intro font-heading mt-5 text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Questions before you start.
+            Questions about engineering with us.
           </h2>
           <p className="faq-intro mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-700 sm:text-xl dark:text-neutral-300">
-            How we engage, who ships the work, and what happens after you reach out.
+            How we engage, who does the work, and how we use AI to support people — not replace them.
           </p>
         </div>
 

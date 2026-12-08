@@ -32,7 +32,7 @@ A Next.js App Router starter with strict TypeScript, Tailwind CSS v4, ESLint, Pr
   - `tags.ts` holds the feature's cache tags (a `"use server"` file may only export async functions).
   - `store.ts` (or a database client) owns the data; components sit next to it.
 - `components/` and `lib/` are shared code and never import a feature.
-- `features/notes` is a working example of all of the above. To remove it, delete `features/notes/`, `app/notes/` and `e2e/notes.spec.ts`.
+
 
 ## Conventions
 

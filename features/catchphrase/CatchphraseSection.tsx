@@ -31,11 +31,9 @@ export function CatchphraseSection() {
       />
       <div className="relative mx-auto flex max-w-7xl items-center px-6 py-28 lg:px-10 lg:py-36">
         <p className="catchphrase-line font-heading max-w-5xl text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl lg:text-8xl">
-          Make together.
+          AI can write code.
           <br />
-          Own together.
-          <br />
-          Earn together.
+          We engineer software.
         </p>
       </div>
     </section>

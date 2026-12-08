@@ -47,8 +47,8 @@ export function buildHomepageJsonLd() {
       {
         "@type": "Service",
         "@id": `${SITE.url}/#services`,
-        name: "Product and platform software services",
-        serviceType: "Software design and engineering",
+        name: "Software engineering services",
+        serviceType: "Build, secure, modernize, and maintain software",
         provider: { "@id": organizationId },
         description: SITE.description,
         areaServed: "Worldwide",
