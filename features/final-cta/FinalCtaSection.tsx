@@ -42,7 +42,14 @@ export function FinalCtaSection() {
         </h2>
         <p className="final-cta-item max-w-2xl text-lg leading-relaxed text-neutral-300 text-pretty sm:text-xl">
           Tell us what you need shipped. We’ll match senior engineers, designers, and architects to the
-          project and follow up with a clear path forward.
+          project and follow up with a clear path forward — or email{" "}
+          <a
+            href="mailto:hello@sharedcreatives.com"
+            className="text-white underline decoration-neutral-500 underline-offset-4 transition-colors hover:decoration-cta"
+          >
+            hello@sharedcreatives.com
+          </a>
+          .
         </p>
         <div className="final-cta-item flex flex-wrap items-center gap-4">
           <JoinModal intent="quote">

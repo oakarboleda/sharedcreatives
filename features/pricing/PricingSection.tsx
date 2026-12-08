@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "cn"
-import { useId, useState } from "react"
+import { useState } from "react"
 
 import { JoinModal } from "@/features/modal"
 import { useAnimeScrollScope } from "@/lib/use-anime-scroll-scope"
@@ -13,27 +13,27 @@ const engagements = {
     label: "Single project",
     eyebrow: "Scoped build",
     headline: "A clear brief. A fixed runway. Senior people on the work.",
-    body: "Most engagements are priced to your needs after a short discovery. These ranges give you a honest sense of timeline and budget before we talk.",
-    note: "Final quotes follow discovery — scope, risk, and integrations move the number.",
+    body: "Most engagements are priced to your needs after a short discovery. These typical budget ranges give you a honest sense of timeline and cost before we talk — not fixed-price commitments.",
+    note: "Final quotes follow discovery — scope, risk, and integrations move the number within these ranges.",
     options: [
       {
-        name: "Launch site",
-        timeline: "4–8 weeks",
-        budget: "$25k–$60k",
+        name: "Launch Website",
+        timeline: "3–5 weeks",
+        budget: "$8,000–$18,000",
         description: "Marketing site or product marketing surface with design, build, and launch support.",
         includes: ["Discovery & IA", "UI design", "Production engineering", "Launch checklist"],
       },
       {
-        name: "Product slice",
-        timeline: "8–14 weeks",
-        budget: "$60k–$140k",
+        name: "Product Slice",
+        timeline: "4–8 weeks",
+        budget: "$20,000–$40,000",
         description: "A durable feature set or MVP with architecture, design, and implementation by seniors.",
         includes: ["Technical architecture", "UX & UI", "Backend & frontend", "Handoff docs"],
       },
       {
-        name: "Platform rebuild",
-        timeline: "3–6 months",
-        budget: "$150k–$350k+",
+        name: "Platform Rebuild",
+        timeline: "8–16 weeks",
+        budget: "$40,000–$90,000+",
         description: "Replace fragile vibe-coded or legacy systems with something you can defend in production.",
         includes: ["Audit & rewrite plan", "Security baseline", "Design system", "Migration support"],
       },
@@ -43,29 +43,29 @@ const engagements = {
     label: "Recurring support",
     eyebrow: "Monthly engagement",
     headline: "Ongoing capacity when the roadmap never really stops.",
-    body: "Keep senior engineers, designers, and architects on call for product iteration, reviews, and the work you should not leave to a chatbot.",
-    note: "Hours roll thoughtfully — unused time is planned with you, not vanished into a black box.",
+    body: "Keep senior engineers, designers, and architects on call for product iteration, reviews, and the work you should not leave to a chatbot. All recurring plans are month to month.",
+    note: "Dedicated pricing starts at the figure shown and scales with team composition, capacity, and project requirements.",
     options: [
       {
         name: "Steady",
         timeline: "Month to month",
-        budget: "$12k/mo",
+        budget: "$6,000/month",
         description: "One embedded senior pod for backlog, polish, and production care.",
-        includes: ["~40 hours / month", "Engineering + design", "Async reviews", "Priority Slack"],
+        includes: ["40 hours per month", "Engineering + design", "Async reviews", "Priority Slack"],
       },
       {
         name: "Growth",
         timeline: "Month to month",
-        budget: "$24k/mo",
+        budget: "$11,200/month",
         description: "A fuller squad for continuous delivery across design and engineering.",
-        includes: ["~80 hours / month", "Architect oversight", "Sprint planning", "Release support"],
+        includes: ["80 hours per month", "Architect oversight", "Sprint planning", "Release support"],
       },
       {
         name: "Dedicated",
-        timeline: "Quarterly+",
-        budget: "$40k+/mo",
+        timeline: "Month to month",
+        budget: "From $20,800/month",
         description: "Near full-time capacity when you need a reliable partner, not another vendor shuffle.",
-        includes: ["Dedicated roster", "Roadmap partnership", "On-call options", "Quarterly strategy"],
+        includes: ["Dedicated capacity", "Roadmap partnership", "On-call options", "Quarterly strategy"],
       },
     ],
   },
@@ -73,7 +73,6 @@ const engagements = {
 
 export function PricingSection() {
   const [engagement, setEngagement] = useState<Engagement>("project")
-  const sliderId = useId()
   const active = engagements[engagement]
 
   const root = useAnimeScrollScope<HTMLElement>(({ animate, onScroll, stagger, rootElement }) => {
@@ -129,56 +128,34 @@ export function PricingSection() {
           </p>
         </div>
 
-        <div className="pricing-intro mt-12 max-w-xl lg:mt-14">
-          <label htmlFor={sliderId} className="font-mono text-xs tracking-[0.16em] text-neutral-500 uppercase">
-            Engagement type
-          </label>
-
-          <div className="mt-4 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+        <div className="pricing-intro mt-12 lg:mt-14">
+          <div
+            role="group"
+            aria-label="Engagement type"
+            className="relative inline-grid grid-cols-2 rounded-full border border-neutral-200/80 bg-white p-1.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)] dark:border-neutral-700 dark:bg-neutral-900"
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute inset-y-1.5 left-1.5 w-[calc(50%-0.375rem)] rounded-full bg-neutral-100 transition-transform duration-300 ease-out dark:bg-neutral-800",
+                engagement === "retainer" && "translate-x-full"
+              )}
+            />
             <button
               type="button"
+              aria-pressed={engagement === "project"}
               onClick={() => setEngagement("project")}
-              className={cn(
-                "justify-self-start text-left font-mono text-xs tracking-[0.14em] uppercase transition-colors sm:text-sm",
-                engagement === "project"
-                  ? "text-neutral-900 dark:text-white"
-                  : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
-              )}
+              className="relative z-10 min-h-11 min-w-[9.5rem] rounded-full px-6 text-center text-sm text-neutral-600 transition-colors sm:min-w-[11rem] sm:text-base dark:text-neutral-300"
             >
               Single project
             </button>
-
-            <input
-              id={sliderId}
-              type="range"
-              min={0}
-              max={1}
-              step={1}
-              value={engagement === "project" ? 0 : 1}
-              aria-valuetext={active.label}
-              onChange={(event) => {
-                setEngagement(event.currentTarget.value === "0" ? "project" : "retainer")
-              }}
-              className={cn(
-                "h-3 w-28 cursor-pointer appearance-none rounded-full bg-neutral-200 sm:w-36 dark:bg-neutral-700",
-                "[&::-webkit-slider-thumb]:size-8 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full",
-                "[&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-neutral-900 [&::-webkit-slider-thumb]:bg-cta",
-                "[&::-moz-range-thumb]:size-8 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border",
-                "[&::-moz-range-thumb]:border-neutral-900 [&::-moz-range-thumb]:bg-cta"
-              )}
-            />
-
             <button
               type="button"
+              aria-pressed={engagement === "retainer"}
               onClick={() => setEngagement("retainer")}
-              className={cn(
-                "justify-self-end text-right font-mono text-xs tracking-[0.14em] uppercase transition-colors sm:text-sm",
-                engagement === "retainer"
-                  ? "text-neutral-900 dark:text-white"
-                  : "text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
-              )}
+              className="relative z-10 min-h-11 min-w-[9.5rem] rounded-full px-6 text-center text-sm text-neutral-600 transition-colors sm:min-w-[11rem] sm:text-base dark:text-neutral-300"
             >
-              Recurring support
+              Recurring
             </button>
           </div>
         </div>

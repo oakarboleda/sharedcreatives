@@ -1,9 +1,14 @@
 const links = [
-  { href: "#why", label: "Why" },
-  { href: "#work", label: "Work" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#why", label: "Why" },
+  { href: "/#work", label: "Work" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
+] as const
+
+const legalLinks = [
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ] as const
 
 export function SiteFooter() {
@@ -13,8 +18,14 @@ export function SiteFooter() {
         <div className="max-w-md">
           <p className="font-heading text-2xl tracking-tight sm:text-3xl">Shared Creatives Collective</p>
           <p className="mt-3 text-base leading-relaxed text-neutral-400">
-            Profit for all. A shared practice for makers who want ownership with the work.
+            Profit for all. Software and product work by people who share the upside of what they ship.
           </p>
+          <a
+            href="mailto:hello@sharedcreatives.com"
+            className="mt-5 inline-block font-mono text-sm tracking-[0.08em] text-neutral-300 transition-colors hover:text-cta"
+          >
+            hello@sharedcreatives.com
+          </a>
         </div>
 
         <nav aria-label="Footer">
@@ -34,9 +45,22 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-neutral-900">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-6 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between lg:px-10">
           <p>© 2026 Shared Creatives Collective</p>
-          <p className="font-mono text-xs tracking-[0.14em] uppercase">Profit · for · all</p>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="font-mono text-xs tracking-[0.14em] text-neutral-400 uppercase transition-colors hover:text-cta"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

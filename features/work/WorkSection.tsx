@@ -70,11 +70,11 @@ export function WorkSection() {
             id="work-heading"
             className="work-intro mt-5 font-heading text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
-            Collective output, shared credit.
+            Selected work.
           </h2>
           <p className="work-intro mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300 text-pretty sm:text-xl">
-            A sample of projects shipped under shared ownership — where every contributor is named in the
-            upside.
+            A sample of product and platform work delivered with Shared Creatives contributors. Client naming and
+            case detail are subject to permission.
           </p>
         </div>
 

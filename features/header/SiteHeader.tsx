@@ -58,10 +58,9 @@ export function SiteHeader() {
 
   return (
     <header
-      id="top"
       className={cn(
-        "site-header-enter fixed top-2.5 left-1/2 z-50 w-full max-w-5xl rounded-b-4xl bg-neutral-950",
-        "max-[1100px]:max-w-2xl max-[850px]:top-0 max-[850px]:left-0 max-[850px]:right-0",
+        "site-header-enter fixed top-0 left-1/2 z-50 w-full max-w-5xl rounded-b-4xl bg-neutral-950",
+        "max-[1100px]:max-w-2xl max-[850px]:left-0 max-[850px]:right-0",
         "max-[850px]:max-w-none max-[850px]:overflow-hidden max-[850px]:rounded-none max-[850px]:rounded-b-4xl"
       )}
     >

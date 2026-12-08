@@ -18,6 +18,8 @@ const config: NextConfig = {
     { source: "/health", destination: "/api/health" },
     { source: "/ping", destination: "/api/health" },
   ],
+  // Demo notes feature from the starter; keep it out of the public marketing surface.
+  redirects: async () => [{ source: "/notes", destination: "/", permanent: false }],
 }
 
 export default config

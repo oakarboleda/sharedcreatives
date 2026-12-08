@@ -13,8 +13,8 @@ const reasons = [
     body: "When upside pools at the top, collaboration thins out. Shared profit keeps people in the work.",
   },
   {
-    title: "Ownership compounds together",
-    body: "A collective turns one-off gigs into lasting equity, so everyone who builds also benefits.",
+    title: "Shared upside compounds",
+    body: "We structure work so contributors can share in the value they create — not just bill hours and walk away.",
   },
 ] as const
 
@@ -74,7 +74,7 @@ export function WhySection() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-neutral-100 to-transparent dark:from-neutral-800"
+        className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-neutral-100 to-transparent dark:hidden"
       />
       <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
         <div className="max-w-3xl">
@@ -83,8 +83,8 @@ export function WhySection() {
             Profit for all, not a few.
           </h2>
           <p className="why-intro mt-6 max-w-2xl text-lg leading-relaxed text-neutral-700 text-pretty sm:text-xl dark:text-neutral-300">
-            Shared Creatives Collective exists so the people who make the work share the upside — ownership,
-            revenue, and decision-making included.
+            Shared Creatives Collective exists so the people who make the work can share in the upside — through
+            fair pay, clear credit, and engagement models that do not concentrate all value at the top.
           </p>
         </div>
 
