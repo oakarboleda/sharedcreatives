@@ -162,11 +162,7 @@ async function startBuild() {
 
   // Let Hostinger read package.json — for this app that means Next.js + `pnpm build` (`next build`).
   const detected = await api(
-    `/hosting/v1/accounts/${account}/websites/${site}/nodejs/builds/settings/from-archive`,
-    {
-      method: "POST",
-      body: { archive_path: ARCHIVE_NAME },
-    }
+    `/hosting/v1/accounts/${account}/websites/${site}/nodejs/builds/settings/from-archive?archive_path=${encodeURIComponent(ARCHIVE_NAME)}`
   )
 
   const settings = {
