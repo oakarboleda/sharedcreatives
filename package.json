@@ -1,6 +1,6 @@
 {
   "name": "sharedcreatives",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "cross-env FORCE_COLOR=1 NODE_OPTIONS=\"-r newrelic\" next dev",

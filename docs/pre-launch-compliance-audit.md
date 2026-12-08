@@ -25,11 +25,12 @@
 - **`@vercel/otel` via `instrumentation.ts`** — OpenTelemetry registration when deployed on a compatible host; may emit operational telemetry
 - **`next/font` (Manrope, Inter, JetBrains Mono)** — fonts loaded through Next font pipeline (typically self-hosted at build)
 - **animejs, Prism WebGL, Radix UI** — UI only; no third-party data processors by themselves
-- **No analytics, ad, chat, or CRM SDKs** found in application code
+- **Google Tag Manager / Google Analytics (optional)** — loaded only when `NEXT_PUBLIC_GTM_ID` is set (production) and the visitor Accepts analytics; Consent Mode defaults deny storage until then. Ads/remarketing tags are out of scope.
+- **No ad, chat, or CRM SDKs** found in application code
 
 ### Environment variables
 
-`env.mjs` currently declares **empty** `server` / `client` schemas. No secret env var *names* are required by the app today. Hosting platforms may still inject their own runtime vars outside this file.
+`env.mjs` declares New Relic server vars and optional client `NEXT_PUBLIC_GTM_ID` (set only in production). Hosting platforms may still inject their own runtime vars outside this file.
 
 ### Forms
 
@@ -44,13 +45,15 @@ Previously the form called `preventDefault` and showed a fake “received” sta
 | Technology | Key / name | Purpose | Lifetime |
 | --- | --- | --- | --- |
 | `localStorage` | `scc-theme` | Light/dark theme | Until cleared |
-| Cookies (first-party app-set) | — | **None found** in product code | — |
+| `localStorage` | `scc-analytics-consent` | Remember Accept/Reject for analytics | Until cleared |
+| Google Analytics cookies (e.g. `_ga`, `_ga_*`) | After Accept only | Measurement | Per Google analytics periods |
+| Cookies (first-party app-set) | — | None beyond providers above | — |
 
 ### Network / third parties (code-level)
 
-- No GTM, GA, Plausible, PostHog, Segment, Meta Pixel, or similar in source
+- GTM (`NEXT_PUBLIC_GTM_ID`, e.g. `GTM-5HTSXG6Q`) + GA measurement after consent; no ads pixels in product code
 - Contact path uses user email client → `hello@sharedcreatives.com`
-- Production host (TBD) and email provider will process technical/message data
+- Production host and email provider process technical/message data
 
 ### Data map (observed)
 
@@ -58,14 +61,17 @@ Previously the form called `preventDefault` and showed a fake “received” sta
 | --- | --- | --- | --- | --- |
 | Inquiry name, email, project text | Respond to leads | SCC inbox handlers; user’s email provider; SCC email provider | Business correspondence practice (owner to confirm) | Likely US; confirm with providers |
 | Theme preference | UX | Device only | Until cleared | Local browser |
+| Analytics consent preference | Honor Accept/Reject | Device only | Until cleared | Local browser |
+| Analytics measurement (if accepted) | Improve Site | Google (via GTM) | Per GA property settings | US / Google regions |
 | Server/request logs & OTel (if hosted) | Operate/secure Site | Host / observability vendor | Per host policy | Per host region |
 
 ### Clean-browser verification checklist (manual)
 
-- [ ] Fresh profile: no unexpected cookies before interaction
-- [ ] Toggle theme → only `scc-theme` in local storage
+- [ ] Fresh profile without `NEXT_PUBLIC_GTM_ID`: no GTM, no cookie banner
+- [ ] With GTM ID: banner before Accept; Reject → no `gtm.js`; Accept → `gtm.js` loads
+- [ ] Toggle theme → `scc-theme` in local storage
 - [ ] Submit inquiry → mail client opens; no XHR/fetch of PII to first-party API
-- [ ] `/privacy` and `/terms` reachable from footer
+- [ ] `/privacy` and `/terms` reachable from footer; Cookie settings when GTM enabled
 - [ ] `/notes` redirects to `/`
 
 ---
@@ -74,15 +80,11 @@ Previously the form called `preventDefault` and showed a fake “received” sta
 
 ### Deliverables
 
-- Draft Privacy Notice at `/privacy` (counsel review required)
-- Cookie / similar-tech inventory: **functional localStorage only** in app code
-- **Consent banner:** not implemented — optional trackers were **not** found; adding one without trackers would be misleading
-- **GPC / sale opt-out:** Site does not sell or share for cross-context ads; notice states this. Revisit if ads/analytics are added
-- **Do not invent practices:** Notice describes mailto-based inquiries and theme storage only
-
-### If you add tracking later
-
-Block optional tags until consent where required; update Privacy Notice, inventory, and withdrawal UX before ship.
+- Draft Privacy Notice at `/privacy` (counsel review required) — updated for GTM/GA and consent (December 8, 2026)
+- Cookie / similar-tech inventory: theme + consent localStorage; GA cookies only after Accept
+- **Consent banner:** implemented in `features/analytics` — GTM blocked until Accept; Reject / Cookie settings withdraw
+- **GPC / sale opt-out:** Site does not sell or share for cross-context behavioral advertising; analytics is opt-in only
+- Keep GTM container analytics-only; adding ads tags requires revisiting consent categories
 
 ---
 
@@ -151,8 +153,8 @@ This is **not** an accessibility conformance claim or VPAT.
 2. Confirm portfolio publication permissions  
 3. Confirm production host, email provider, log retention, and whether OTel remains enabled  
 4. Decide real form backend (e.g. ticketed inbox integration) if mailto is insufficient — then update Privacy Notice  
-5. Do **not** add analytics until privacy/consent design is updated  
-6. Complete manual a11y checklist above  
+5. Set `NEXT_PUBLIC_GTM_ID=GTM-5HTSXG6Q` only on production Hostinger and redeploy; keep unset in local/dev  
+6. Complete manual a11y checklist above (include cookie banner keyboard pass)  
 
 ---
 

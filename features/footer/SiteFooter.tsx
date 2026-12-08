@@ -1,5 +1,7 @@
 import Link from "next/link"
 
+import { env } from "@/env.mjs"
+import { CookieSettingsButton } from "@/features/analytics"
 import { SITE } from "@/lib/site"
 
 const links = [
@@ -17,6 +19,8 @@ const legalLinks = [
 ] as const
 
 export function SiteFooter() {
+  const showCookieSettings = Boolean(env.NEXT_PUBLIC_GTM_ID)
+
   return (
     <footer className="border-t border-neutral-800 bg-neutral-950 text-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-14 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-16">
@@ -64,6 +68,11 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              {showCookieSettings ? (
+                <li>
+                  <CookieSettingsButton />
+                </li>
+              ) : null}
             </ul>
           </nav>
         </div>

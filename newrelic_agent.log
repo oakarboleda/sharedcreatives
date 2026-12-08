@@ -1,0 +1,4 @@
+{"v":0,"level":30,"name":"newrelic","hostname":"Oaks-MacBook-Pro.local","pid":71668,"time":"2026-12-08T18:29:03.253Z","msg":"Using New Relic for Node.js. Agent version: 14.13.0; Node version: v22.23.5."}
+{"v":0,"level":30,"name":"newrelic","hostname":"Oaks-MacBook-Pro.local","pid":71668,"time":"2026-12-08T18:29:03.256Z","msg":"Module disabled in configuration. Not starting."}
+{"v":0,"level":30,"name":"newrelic","hostname":"Oaks-MacBook-Pro.local","pid":71671,"time":"2026-12-08T18:29:03.453Z","msg":"Using New Relic for Node.js. Agent version: 14.13.0; Node version: v22.23.5."}
+{"v":0,"level":30,"name":"newrelic","hostname":"Oaks-MacBook-Pro.local","pid":71671,"time":"2026-12-08T18:29:03.455Z","msg":"Module disabled in configuration. Not starting."}

@@ -2,6 +2,8 @@ import { cn } from "cn"
 import { type Metadata } from "next"
 import { Inter, JetBrains_Mono, Manrope } from "next/font/google"
 
+import { env } from "@/env.mjs"
+import { ConsentDefaultsScript, CookieConsentBanner } from "@/features/analytics"
 import { SITE, SITE_URL } from "@/lib/site"
 import { THEME_INIT_SCRIPT } from "@/lib/theme"
 
@@ -26,6 +28,8 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const gtmId = env.NEXT_PUBLIC_GTM_ID
+
   return (
     <html
       lang="en"
@@ -34,9 +38,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {gtmId ? <ConsentDefaultsScript /> : null}
       </head>
       <body className="bg-neutral-50 font-sans text-neutral-900 dark:bg-neutral-950 dark:text-neutral-50">
         {children}
+        {gtmId ? <CookieConsentBanner gtmId={gtmId} /> : null}
       </body>
     </html>
   )
