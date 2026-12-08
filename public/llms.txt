@@ -1,0 +1,19 @@
+# Shared Creatives Collective
+
+> Senior engineers, designers, and architects building durable product and platform work for companies that need software they can stand behind.
+
+Shared Creatives Collective (sharedcreatives.com) is a collective of senior makers who structure product and platform work so contributors can share in the upside of what they ship. Typical engagements include scoped website launches, product slices, platform rebuilds, and month-to-month senior support.
+
+## Pages
+
+- [Home](https://sharedcreatives.com/): Overview of services, work, pricing, and FAQ.
+- [About](https://sharedcreatives.com/about): Who we are and why profit should follow contribution.
+- [Contact](https://sharedcreatives.com/contact): Start a conversation or email hello@sharedcreatives.com.
+- [Pricing](https://sharedcreatives.com/#pricing): Typical project budgets and recurring support ranges.
+- [FAQ](https://sharedcreatives.com/#faq): How engagements start, who ships the work, and our AI approach.
+- [Privacy Notice](https://sharedcreatives.com/privacy): How the marketing site handles information.
+- [Terms of Use](https://sharedcreatives.com/terms): Terms for using the site.
+
+## Contact
+
+- Email: [hello@sharedcreatives.com](mailto:hello@sharedcreatives.com)

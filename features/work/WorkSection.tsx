@@ -57,24 +57,19 @@ export function WorkSection() {
   })
 
   return (
-    <section
-      ref={root}
-      id="work"
-      aria-labelledby="work-heading"
-      className="bg-neutral-950 text-white"
-    >
+    <section ref={root} id="work" aria-labelledby="work-heading" className="bg-neutral-950 text-white">
       <div className="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
         <div className="max-w-3xl">
-          <p className="work-intro font-mono text-sm tracking-[0.18em] text-cta uppercase">Work</p>
+          <p className="work-intro text-cta font-mono text-sm tracking-[0.18em] uppercase">Work</p>
           <h2
             id="work-heading"
-            className="work-intro mt-5 font-heading text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
+            className="work-intro font-heading mt-5 text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
             Selected work.
           </h2>
-          <p className="work-intro mt-6 max-w-2xl text-lg leading-relaxed text-neutral-300 text-pretty sm:text-xl">
-            A sample of product and platform work delivered with Shared Creatives contributors. Client naming and
-            case detail are subject to permission.
+          <p className="work-intro mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-300 sm:text-xl">
+            A sample of product and platform work delivered with Shared Creatives contributors. Client naming and case
+            detail are subject to permission.
           </p>
         </div>
 
@@ -85,9 +80,7 @@ export function WorkSection() {
               className="work-item grid gap-3 py-8 sm:grid-cols-[1fr_auto_auto] sm:items-end sm:gap-8 sm:py-10"
             >
               <h3 className="font-heading text-2xl tracking-tight sm:text-3xl">{project.title}</h3>
-              <p className="font-mono text-sm tracking-[0.14em] text-neutral-400 uppercase">
-                {project.discipline}
-              </p>
+              <p className="font-mono text-sm tracking-[0.14em] text-neutral-400 uppercase">{project.discipline}</p>
               <p className="font-mono text-sm tracking-[0.14em] text-neutral-500">{project.year}</p>
             </li>
           ))}

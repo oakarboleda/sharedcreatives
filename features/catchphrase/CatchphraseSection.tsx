@@ -23,14 +23,14 @@ export function CatchphraseSection() {
       ref={root}
       id="catchphrase"
       aria-label="Catchphrase"
-      className="relative overflow-hidden bg-accent text-neutral-950"
+      className="bg-accent relative overflow-hidden text-neutral-950"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/30 to-transparent"
       />
       <div className="relative mx-auto flex max-w-7xl items-center px-6 py-28 lg:px-10 lg:py-36">
-        <p className="catchphrase-line max-w-5xl font-heading text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl lg:text-8xl">
+        <p className="catchphrase-line font-heading max-w-5xl text-5xl leading-[0.95] tracking-tight text-balance sm:text-6xl lg:text-8xl">
           Make together.
           <br />
           Own together.

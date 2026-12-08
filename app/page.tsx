@@ -9,24 +9,32 @@ import { HeroSection } from "@/features/hero"
 import { PricingSection } from "@/features/pricing"
 import { WhySection } from "@/features/why"
 import { WorkSection } from "@/features/work"
+import { buildHomepageJsonLd } from "@/lib/json-ld"
+import { SITE } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Shared Creatives Collective: Profit for All",
   description:
     "Senior engineers, designers, and architects building durable product and platform work. Typical project ranges and month-to-month support — start a conversation at hello@sharedcreatives.com.",
+  alternates: {
+    canonical: "/",
+  },
   twitter: {
     card: "summary_large_image",
   },
   openGraph: {
     title: "Shared Creatives Collective: Profit for All",
-    description:
-      "Senior engineers, designers, and architects building durable product and platform work for companies that need software they can stand behind.",
+    description: SITE.description,
+    url: "/",
   },
 }
 
 export default function Web() {
+  const jsonLd = buildHomepageJsonLd()
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <SiteHeader />
       <HeroSection />
       <WhySection />

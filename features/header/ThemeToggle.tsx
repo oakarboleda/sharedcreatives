@@ -16,7 +16,11 @@ export function ThemeToggle() {
       onClick={() => setTheme(next)}
       className="flex size-10 items-center justify-center rounded-full text-neutral-50 transition-opacity hover:bg-white/5"
     >
-      {theme === "dark" ? <Sun className="size-5" aria-hidden="true" /> : <Moon className="size-5" aria-hidden="true" />}
+      {theme === "dark" ? (
+        <Sun className="size-5" aria-hidden="true" />
+      ) : (
+        <Moon className="size-5" aria-hidden="true" />
+      )}
     </button>
   )
 }

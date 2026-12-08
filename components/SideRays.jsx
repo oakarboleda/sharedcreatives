@@ -1,25 +1,25 @@
-'use client';
+"use client"
 
-import { useEffect, useRef, useState } from 'react';
-import './SideRays.css';
+import { useEffect, useRef, useState } from "react"
+import "./SideRays.css"
 
-const PIXEL_BUDGET = 2.4e6;
-const TAU = Math.PI * 2;
+const PIXEL_BUDGET = 2.4e6
+const TAU = Math.PI * 2
 
 const ORIGINS = {
-  'top-right': { flipX: 0, flipY: 0, side: 0 },
-  'top-left': { flipX: 1, flipY: 0, side: 0 },
-  'bottom-right': { flipX: 0, flipY: 1, side: 0 },
-  'bottom-left': { flipX: 1, flipY: 1, side: 0 },
+  "top-right": { flipX: 0, flipY: 0, side: 0 },
+  "top-left": { flipX: 1, flipY: 0, side: 0 },
+  "bottom-right": { flipX: 0, flipY: 1, side: 0 },
+  "bottom-left": { flipX: 1, flipY: 1, side: 0 },
   right: { flipX: 0, flipY: 0, side: 1 },
-  left: { flipX: 1, flipY: 0, side: 1 }
-};
+  left: { flipX: 1, flipY: 0, side: 1 },
+}
 
 const VERTEX = `#version 300 es
 const vec2 corners[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
 void main() {
   gl_Position = vec4(corners[gl_VertexID], 0.0, 1.0);
-}`;
+}`
 
 const FRAGMENT = `#version 300 es
 precision highp float;
@@ -130,75 +130,75 @@ void main() {
   float alpha = max(shown.r, max(shown.g, shown.b));
   vec3 color = clamp(shown * alpha + grain, 0.0, 1.0);
   fragColor = vec4(min(color, vec3(alpha)), alpha);
-}`;
+}`
 
-const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 
-const wrapAngle = angle => ((((angle + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
+const wrapAngle = (angle) => ((((angle + Math.PI) % TAU) + TAU) % TAU) - Math.PI
 
-const parseColor = value => {
-  const text = String(value || '').trim();
-  const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text);
+const parseColor = (value) => {
+  const text = String(value || "").trim()
+  const hex = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(text)
   if (hex) {
-    const full = hex[1].length === 3 ? hex[1].replace(/./g, digit => digit + digit) : hex[1];
-    return [0, 2, 4].map(index => parseInt(full.slice(index, index + 2), 16) / 255);
+    const full = hex[1].length === 3 ? hex[1].replace(/./g, (digit) => digit + digit) : hex[1]
+    return [0, 2, 4].map((index) => parseInt(full.slice(index, index + 2), 16) / 255)
   }
-  const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(text);
-  if (rgb) return [rgb[1], rgb[2], rgb[3]].map(channel => clamp(parseFloat(channel) / 255, 0, 1));
-  return [1, 1, 1];
-};
+  const rgb = /^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i.exec(text)
+  if (rgb) return [rgb[1], rgb[2], rgb[3]].map((channel) => clamp(parseFloat(channel) / 255, 0, 1))
+  return [1, 1, 1]
+}
 
 const geometryFor = (frame, aspect) => ({
   source: frame.side ? [aspect * 0.5 + 0.42, 0.3] : [aspect * 0.5 + 0.1, 0.62],
-  heading: frame.side ? 3.42 : -2.48
-});
+  heading: frame.side ? 3.42 : -2.48,
+})
 
 const compile = (gl, type, source) => {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
+  const shader = gl.createShader(type)
+  if (!shader) return null
+  gl.shaderSource(shader, source)
+  gl.compileShader(shader)
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.error(gl.getShaderInfoLog(shader));
-    gl.deleteShader(shader);
-    return null;
+    console.error(gl.getShaderInfoLog(shader))
+    gl.deleteShader(shader)
+    return null
   }
-  return shader;
-};
+  return shader
+}
 
-const link = gl => {
-  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
-  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
-  const program = vertex && fragment ? gl.createProgram() : null;
+const link = (gl) => {
+  const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX)
+  const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT)
+  const program = vertex && fragment ? gl.createProgram() : null
   if (!vertex || !fragment || !program) {
-    if (vertex) gl.deleteShader(vertex);
-    if (fragment) gl.deleteShader(fragment);
-    return null;
+    if (vertex) gl.deleteShader(vertex)
+    if (fragment) gl.deleteShader(fragment)
+    return null
   }
-  gl.attachShader(program, vertex);
-  gl.attachShader(program, fragment);
-  gl.linkProgram(program);
-  gl.deleteShader(vertex);
-  gl.deleteShader(fragment);
+  gl.attachShader(program, vertex)
+  gl.attachShader(program, fragment)
+  gl.linkProgram(program)
+  gl.deleteShader(vertex)
+  gl.deleteShader(fragment)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.error(gl.getProgramInfoLog(program));
-    gl.deleteProgram(program);
-    return null;
+    console.error(gl.getProgramInfoLog(program))
+    gl.deleteProgram(program)
+    return null
   }
-  const uniforms = {};
-  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+  const uniforms = {}
+  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS)
   for (let index = 0; index < count; index++) {
-    const info = gl.getActiveUniform(program, index);
-    if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name);
+    const info = gl.getActiveUniform(program, index)
+    if (info) uniforms[info.name] = gl.getUniformLocation(program, info.name)
   }
-  return { program, uniforms };
-};
+  return { program, uniforms }
+}
 
 const SideRays = ({
-  rayColor1 = '#FFC46B',
-  rayColor2 = '#96c8ff',
+  rayColor1 = "#FFC46B",
+  rayColor2 = "#96c8ff",
   blend = 0.6,
-  origin = 'top-right',
+  origin = "top-right",
   speed = 2.5,
   intensity = 2,
   spread = 2,
@@ -215,19 +215,19 @@ const SideRays = ({
   lightMode = false,
   opacity = 1,
   maxDevicePixelRatio = 2,
-  className = '',
-  style
+  className = "",
+  style,
 }) => {
-  const containerRef = useRef(null);
-  const canvasRef = useRef(null);
-  const wakeRef = useRef(null);
-  const [generation, setGeneration] = useState(0);
+  const containerRef = useRef(null)
+  const canvasRef = useRef(null)
+  const wakeRef = useRef(null)
+  const [generation, setGeneration] = useState(0)
 
   const settings = {
     colorA: parseColor(rayColor1),
     colorB: parseColor(rayColor2),
     blend: clamp(blend, 0, 1),
-    frame: ORIGINS[origin] ?? ORIGINS['top-right'],
+    frame: ORIGINS[origin] ?? ORIGINS["top-right"],
     speed: Math.max(0, speed) * 0.4,
     intensity: Math.max(0, intensity) * 0.75,
     spread: clamp(spread, 0.1, 8) * 0.225,
@@ -243,227 +243,223 @@ const SideRays = ({
     intro,
     light: lightMode,
     opacity: clamp(opacity, 0, 1),
-    maxRatio: clamp(maxDevicePixelRatio, 0.5, 3)
-  };
-  const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+    maxRatio: clamp(maxDevicePixelRatio, 0.5, 3),
+  }
+  const settingsRef = useRef(settings)
+  settingsRef.current = settings
 
   useEffect(() => {
-    wakeRef.current?.();
-  });
+    wakeRef.current?.()
+  })
 
   useEffect(() => {
-    const container = containerRef.current;
-    const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    const container = containerRef.current
+    const canvas = canvasRef.current
+    if (!container || !canvas) return
 
-    const gl = canvas.getContext('webgl2', {
+    const gl = canvas.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
       stencil: false,
-      powerPreference: 'high-performance'
-    });
-    const shader = gl ? link(gl) : null;
-    if (!gl || !shader) return;
+      powerPreference: "high-performance",
+    })
+    const shader = gl ? link(gl) : null
+    if (!gl || !shader) return
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const vao = gl.createVertexArray();
-    const size = { width: 1, height: 1 };
-    const pointer = { x: 0, y: 0, inside: false };
-    const aim = { value: 0, velocity: 0 };
-    const focus = { angle: 0, strength: 0 };
-    let time = Math.random() * 100;
-    let reveal = settingsRef.current.intro && !reduced && generation === 0 ? 0 : 1;
-    let raf = 0;
-    let last = 0;
-    let visible = true;
-    let pageVisible = document.visibilityState !== 'hidden';
-    let lost = false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const vao = gl.createVertexArray()
+    const size = { width: 1, height: 1 }
+    const pointer = { x: 0, y: 0, inside: false }
+    const aim = { value: 0, velocity: 0 }
+    const focus = { angle: 0, strength: 0 }
+    let time = Math.random() * 100
+    let reveal = settingsRef.current.intro && !reduced && generation === 0 ? 0 : 1
+    let raf = 0
+    let last = 0
+    let visible = true
+    let pageVisible = document.visibilityState !== "hidden"
+    let lost = false
 
-    let resizePending = false;
+    let resizePending = false
     const applyResize = () => {
-      const s = settingsRef.current;
-      const rect = container.getBoundingClientRect();
-      const cssWidth = Math.max(1, rect.width);
-      const cssHeight = Math.max(1, rect.height);
-      const ratio = Math.min(
-        window.devicePixelRatio || 1,
-        s.maxRatio,
-        Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight))
-      );
-      const width = Math.max(1, Math.round(cssWidth * ratio));
-      const height = Math.max(1, Math.round(cssHeight * ratio));
+      const s = settingsRef.current
+      const rect = container.getBoundingClientRect()
+      const cssWidth = Math.max(1, rect.width)
+      const cssHeight = Math.max(1, rect.height)
+      const ratio = Math.min(window.devicePixelRatio || 1, s.maxRatio, Math.sqrt(PIXEL_BUDGET / (cssWidth * cssHeight)))
+      const width = Math.max(1, Math.round(cssWidth * ratio))
+      const height = Math.max(1, Math.round(cssHeight * ratio))
       if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
+        canvas.width = width
+        canvas.height = height
       }
-      size.width = cssWidth;
-      size.height = cssHeight;
-    };
+      size.width = cssWidth
+      size.height = cssHeight
+    }
 
     const resize = () => {
-      resizePending = true;
-      wake();
-    };
+      resizePending = true
+      wake()
+    }
 
-    const pointerAngle = s => {
-      let x = (pointer.x - size.width / 2) / size.height;
-      let y = (size.height / 2 - pointer.y) / size.height;
-      if (s.frame.flipX) x = -x;
-      if (s.frame.flipY) y = -y;
-      const { source, heading } = geometryFor(s.frame, size.width / size.height);
-      return wrapAngle(Math.atan2(y - source[1], x - source[0]) - heading - s.tilt);
-    };
+    const pointerAngle = (s) => {
+      let x = (pointer.x - size.width / 2) / size.height
+      let y = (size.height / 2 - pointer.y) / size.height
+      if (s.frame.flipX) x = -x
+      if (s.frame.flipY) y = -y
+      const { source, heading } = geometryFor(s.frame, size.width / size.height)
+      return wrapAngle(Math.atan2(y - source[1], x - source[0]) - heading - s.tilt)
+    }
 
-    const frame = now => {
-      raf = 0;
+    const frame = (now) => {
+      raf = 0
       if (resizePending) {
-        resizePending = false;
-        applyResize();
+        resizePending = false
+        applyResize()
       }
-      if (lost) return;
-      const s = settingsRef.current;
-      const dt = clamp((now - last) / 1000 || 0, 0, 0.05);
-      last = Math.max(last, now);
-      time += dt * s.speed * (reduced ? 0.3 : 1);
-      if (reveal < 1) reveal = Math.min(1, reveal + dt / 1.6);
+      if (lost) return
+      const s = settingsRef.current
+      const dt = clamp((now - last) / 1000 || 0, 0, 0.05)
+      last = Math.max(last, now)
+      time += dt * s.speed * (reduced ? 0.3 : 1)
+      if (reveal < 1) reveal = Math.min(1, reveal + dt / 1.6)
 
-      const tracking = s.followMouse && pointer.inside && !reduced;
-      const pointed = tracking ? pointerAngle(s) : 0;
-      const target = tracking ? clamp(pointed, -s.spread, s.spread) * s.mouseInfluence : 0;
-      const focusTarget = tracking ? s.mouseInfluence : 0;
-      const ease = 1 - Math.exp(-dt * 6);
-      if (tracking) focus.angle += (clamp(pointed - aim.value, -s.spread * 1.5, s.spread * 1.5) - focus.angle) * ease;
-      focus.strength += (focusTarget - focus.strength) * ease;
-      const stiffness = 18;
-      const damping = 2 * Math.sqrt(stiffness);
-      aim.velocity += ((target - aim.value) * stiffness - aim.velocity * damping) * dt;
-      aim.value += aim.velocity * dt;
+      const tracking = s.followMouse && pointer.inside && !reduced
+      const pointed = tracking ? pointerAngle(s) : 0
+      const target = tracking ? clamp(pointed, -s.spread, s.spread) * s.mouseInfluence : 0
+      const focusTarget = tracking ? s.mouseInfluence : 0
+      const ease = 1 - Math.exp(-dt * 6)
+      if (tracking) focus.angle += (clamp(pointed - aim.value, -s.spread * 1.5, s.spread * 1.5) - focus.angle) * ease
+      focus.strength += (focusTarget - focus.strength) * ease
+      const stiffness = 18
+      const damping = 2 * Math.sqrt(stiffness)
+      aim.velocity += ((target - aim.value) * stiffness - aim.velocity * damping) * dt
+      aim.value += aim.velocity * dt
 
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.useProgram(shader.program);
-      gl.bindVertexArray(vao);
-      const u = shader.uniforms;
-      gl.uniform2f(u.uResolution, canvas.width, canvas.height);
-      gl.uniform1f(u.uTime, time);
-      gl.uniform3f(u.uColorA, s.colorA[0], s.colorA[1], s.colorA[2]);
-      gl.uniform3f(u.uColorB, s.colorB[0], s.colorB[1], s.colorB[2]);
-      gl.uniform1f(u.uBlend, s.blend);
-      gl.uniform1f(u.uIntensity, s.intensity);
-      gl.uniform1f(u.uSpread, s.spread);
-      gl.uniform1f(u.uDensity, s.density);
-      gl.uniform1f(u.uSharpness, s.sharpness);
-      gl.uniform1f(u.uFalloff, s.falloff);
-      gl.uniform1f(u.uGlow, s.glow);
-      gl.uniform1f(u.uSaturation, s.saturation);
-      gl.uniform1f(u.uDust, s.dust);
-      gl.uniform1f(u.uOpacity, s.opacity);
-      gl.uniform1f(u.uReveal, 1 - Math.pow(1 - reveal, 3));
-      gl.uniform1f(u.uLight, s.light ? 1 : 0);
-      gl.uniform3f(u.uFrame, s.frame.flipX, s.frame.flipY, s.frame.side);
-      gl.uniform1f(u.uAim, s.tilt + aim.value);
-      gl.uniform3f(u.uFocus, focus.angle, Math.max(0.06, s.spread * 0.25), focus.strength * 1.4);
-      gl.uniform1f(u.uSway, reduced ? 0 : 1);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.viewport(0, 0, canvas.width, canvas.height)
+      gl.useProgram(shader.program)
+      gl.bindVertexArray(vao)
+      const u = shader.uniforms
+      gl.uniform2f(u.uResolution, canvas.width, canvas.height)
+      gl.uniform1f(u.uTime, time)
+      gl.uniform3f(u.uColorA, s.colorA[0], s.colorA[1], s.colorA[2])
+      gl.uniform3f(u.uColorB, s.colorB[0], s.colorB[1], s.colorB[2])
+      gl.uniform1f(u.uBlend, s.blend)
+      gl.uniform1f(u.uIntensity, s.intensity)
+      gl.uniform1f(u.uSpread, s.spread)
+      gl.uniform1f(u.uDensity, s.density)
+      gl.uniform1f(u.uSharpness, s.sharpness)
+      gl.uniform1f(u.uFalloff, s.falloff)
+      gl.uniform1f(u.uGlow, s.glow)
+      gl.uniform1f(u.uSaturation, s.saturation)
+      gl.uniform1f(u.uDust, s.dust)
+      gl.uniform1f(u.uOpacity, s.opacity)
+      gl.uniform1f(u.uReveal, 1 - Math.pow(1 - reveal, 3))
+      gl.uniform1f(u.uLight, s.light ? 1 : 0)
+      gl.uniform3f(u.uFrame, s.frame.flipX, s.frame.flipY, s.frame.side)
+      gl.uniform1f(u.uAim, s.tilt + aim.value)
+      gl.uniform3f(u.uFocus, focus.angle, Math.max(0.06, s.spread * 0.25), focus.strength * 1.4)
+      gl.uniform1f(u.uSway, reduced ? 0 : 1)
+      gl.drawArrays(gl.TRIANGLES, 0, 3)
 
       const settling =
         Math.abs(target - aim.value) > 1e-4 ||
         Math.abs(aim.velocity) > 1e-4 ||
-        Math.abs(focusTarget - focus.strength) > 1e-3;
-      const busy = (s.speed > 0 && !reduced) || reveal < 1 || settling;
-      if (busy && visible && pageVisible) raf = requestAnimationFrame(frame);
-    };
+        Math.abs(focusTarget - focus.strength) > 1e-3
+      const busy = (s.speed > 0 && !reduced) || reveal < 1 || settling
+      if (busy && visible && pageVisible) raf = requestAnimationFrame(frame)
+    }
 
     const wake = () => {
-      if (raf || lost || !visible || !pageVisible) return;
-      last = performance.now();
-      raf = requestAnimationFrame(frame);
-    };
+      if (raf || lost || !visible || !pageVisible) return
+      last = performance.now()
+      raf = requestAnimationFrame(frame)
+    }
     wakeRef.current = () => {
-      resize();
-      wake();
-    };
+      resize()
+      wake()
+    }
 
-    const onPointerMove = event => {
-      const rect = container.getBoundingClientRect();
-      pointer.x = event.clientX - rect.left;
-      pointer.y = event.clientY - rect.top;
+    const onPointerMove = (event) => {
+      const rect = container.getBoundingClientRect()
+      pointer.x = event.clientX - rect.left
+      pointer.y = event.clientY - rect.top
       pointer.inside =
         event.clientX >= rect.left &&
         event.clientX <= rect.right &&
         event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
-      wake();
-    };
+        event.clientY <= rect.bottom
+      wake()
+    }
     const onLeave = () => {
-      pointer.inside = false;
-      wake();
-    };
-    const onPointerUp = event => {
-      if (event.pointerType !== 'mouse') onLeave();
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
-    window.addEventListener('pointercancel', onPointerUp, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onLeave);
+      pointer.inside = false
+      wake()
+    }
+    const onPointerUp = (event) => {
+      if (event.pointerType !== "mouse") onLeave()
+    }
+    window.addEventListener("pointermove", onPointerMove, { passive: true })
+    window.addEventListener("pointerup", onPointerUp, { passive: true })
+    window.addEventListener("pointercancel", onPointerUp, { passive: true })
+    document.documentElement.addEventListener("pointerleave", onLeave)
 
-    const onLost = event => {
-      event.preventDefault();
-      lost = true;
-      cancelAnimationFrame(raf);
-      raf = 0;
-    };
-    const onRestored = () => setGeneration(value => value + 1);
-    canvas.addEventListener('webglcontextlost', onLost);
-    canvas.addEventListener('webglcontextrestored', onRestored);
+    const onLost = (event) => {
+      event.preventDefault()
+      lost = true
+      cancelAnimationFrame(raf)
+      raf = 0
+    }
+    const onRestored = () => setGeneration((value) => value + 1)
+    canvas.addEventListener("webglcontextlost", onLost)
+    canvas.addEventListener("webglcontextrestored", onRestored)
 
     const resizeObserver = new ResizeObserver(() => {
-      resize();
-      wake();
-    });
-    resizeObserver.observe(container);
+      resize()
+      wake()
+    })
+    resizeObserver.observe(container)
 
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
-      wake();
-    });
-    intersection.observe(container);
+    const intersection = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting)
+      wake()
+    })
+    intersection.observe(container)
 
     const onVisibility = () => {
-      pageVisible = document.visibilityState !== 'hidden';
-      wake();
-    };
-    document.addEventListener('visibilitychange', onVisibility);
+      pageVisible = document.visibilityState !== "hidden"
+      wake()
+    }
+    document.addEventListener("visibilitychange", onVisibility)
 
-    resize();
-    wake();
+    resize()
+    wake()
 
     return () => {
-      cancelAnimationFrame(raf);
-      wakeRef.current = null;
-      resizeObserver.disconnect();
-      intersection.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-      document.documentElement.removeEventListener('pointerleave', onLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
-      canvas.removeEventListener('webglcontextlost', onLost);
-      canvas.removeEventListener('webglcontextrestored', onRestored);
+      cancelAnimationFrame(raf)
+      wakeRef.current = null
+      resizeObserver.disconnect()
+      intersection.disconnect()
+      window.removeEventListener("pointermove", onPointerMove)
+      window.removeEventListener("pointerup", onPointerUp)
+      window.removeEventListener("pointercancel", onPointerUp)
+      document.documentElement.removeEventListener("pointerleave", onLeave)
+      document.removeEventListener("visibilitychange", onVisibility)
+      canvas.removeEventListener("webglcontextlost", onLost)
+      canvas.removeEventListener("webglcontextrestored", onRestored)
       if (!gl.isContextLost()) {
-        gl.deleteVertexArray(vao);
-        gl.deleteProgram(shader.program);
+        gl.deleteVertexArray(vao)
+        gl.deleteProgram(shader.program)
       }
-    };
-  }, [generation]);
+    }
+  }, [generation])
 
   return (
-    <div ref={containerRef} className={`side-rays${className ? ` ${className}` : ''}`} style={style}>
+    <div ref={containerRef} className={`side-rays${className ? ` ${className}` : ""}`} style={style}>
       <canvas ref={canvasRef} className="side-rays__canvas" aria-hidden="true" />
     </div>
-  );
-};
+  )
+}
 
-export default SideRays;
+export default SideRays

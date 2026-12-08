@@ -1,12 +1,6 @@
 import type { CSSProperties } from "react"
 
-export type SideRaysOrigin =
-  | "top-right"
-  | "top-left"
-  | "bottom-right"
-  | "bottom-left"
-  | "right"
-  | "left"
+export type SideRaysOrigin = "top-right" | "top-left" | "bottom-right" | "bottom-left" | "right" | "left"
 
 export type SideRaysProps = {
   rayColor1?: string

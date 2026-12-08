@@ -2,6 +2,7 @@
 
 import { cn } from "cn"
 import { ArrowDownRight, Menu, X } from "lucide-react"
+import Link from "next/link"
 import { useState } from "react"
 
 import { JoinModal } from "@/features/modal"
@@ -10,10 +11,12 @@ import { Logo } from "./Logo"
 import { ThemeToggle } from "./ThemeToggle"
 
 const links = [
-  { href: "#why", label: "Why" },
-  { href: "#work", label: "Work" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/about", label: "About" },
+  { href: "/#why", label: "Why" },
+  { href: "/#work", label: "Work" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
 ] as const
 
 function CornerFillet({ side }: { side: "left" | "right" }) {
@@ -38,11 +41,11 @@ function ConversationCta({ className }: { className?: string }) {
   return (
     <JoinModal intent="quote">
       <button type="button" className={cn("group relative inline-flex items-center", className)}>
-        <span className="absolute inset-y-0 right-0 w-[calc(100%-1.5rem)] rounded-xl bg-cta" />
+        <span className="bg-cta absolute inset-y-0 right-0 w-[calc(100%-1.5rem)] rounded-xl" />
         <span className="relative z-10 rounded-xl bg-neutral-50 px-5 py-3 text-sm font-medium text-neutral-950">
           Start a conversation
         </span>
-        <span className="relative z-10 -left-px flex size-10 items-center justify-center rounded-xl text-neutral-950">
+        <span className="relative -left-px z-10 flex size-10 items-center justify-center rounded-xl text-neutral-950">
           <ArrowDownRight
             className="size-4 transition-transform duration-300 group-hover:-rotate-45"
             aria-hidden="true"
@@ -60,39 +63,39 @@ export function SiteHeader() {
     <header
       className={cn(
         "site-header-enter fixed top-0 left-1/2 z-50 w-full max-w-5xl rounded-b-4xl bg-neutral-950",
-        "max-[1100px]:max-w-2xl max-[850px]:left-0 max-[850px]:right-0",
+        "max-[1100px]:max-w-2xl max-[850px]:right-0 max-[850px]:left-0",
         "max-[850px]:max-w-none max-[850px]:overflow-hidden max-[850px]:rounded-none max-[850px]:rounded-b-4xl"
       )}
     >
       <div className="flex h-20 items-center justify-between px-4 max-[850px]:h-16 max-[850px]:px-6">
-        <a
-          href="#top"
+        <Link
+          href="/"
           className="ml-4 flex items-center gap-2 max-[850px]:ml-0"
-          aria-label="Shared Creatives Collective — back to top"
+          aria-label="Shared Creatives Collective — home"
           onClick={() => setOpen(false)}
         >
           <Logo className="inline-flex items-center gap-2" />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="flex items-center gap-1 max-[850px]:hidden">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-full px-4 py-2 text-sm font-medium text-neutral-50/80 transition-colors hover:bg-white/5 hover:text-neutral-50 max-[1100px]:px-3"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3 max-[850px]:hidden">
-          <a
-            href="#work"
+          <Link
+            href="/#work"
             className="text-sm font-medium text-neutral-50/80 transition-colors hover:text-neutral-50"
           >
             See work
-          </a>
+          </Link>
           <ThemeToggle />
           <ConversationCta />
         </div>
@@ -111,14 +114,14 @@ export function SiteHeader() {
       <div className={cn("border-t border-white/10 px-6 pt-2 pb-6", open ? "max-[850px]:block" : "hidden")}>
         <nav aria-label="Mobile" className="flex flex-col gap-1">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="rounded-xl px-3 py-3 text-sm font-medium text-neutral-50/90 transition-colors hover:bg-white/5"
               onClick={() => setOpen(false)}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="mt-4 flex items-center justify-between gap-3">

@@ -35,19 +35,19 @@ export function HeroSection() {
         </p>
         <h1
           id="hero-heading"
-          className="mt-5 max-w-[18ch] font-heading text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl"
+          className="font-heading mt-5 max-w-[18ch] text-4xl leading-[1.05] tracking-tight text-balance sm:text-6xl lg:text-7xl"
         >
           Software you can stand behind.
         </h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-300 text-pretty sm:text-lg">
-          Senior engineers, designers, and architects — 15+ years in — building durable product work for
-          companies that refuse to ship vibe-coded liability.
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-pretty text-neutral-300 sm:text-lg">
+          Senior engineers, designers, and architects — 15+ years in — building durable product work for companies that
+          refuse to ship vibe-coded liability.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <JoinModal intent="quote">
             <button
               type="button"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-cta bg-cta px-6 font-mono text-sm tracking-wide text-neutral-950 uppercase transition-colors hover:border-white hover:bg-white"
+              className="border-cta bg-cta inline-flex min-h-12 items-center justify-center rounded-full border px-6 font-mono text-sm tracking-wide text-neutral-950 uppercase transition-colors hover:border-white hover:bg-white"
             >
               Start a conversation
             </button>

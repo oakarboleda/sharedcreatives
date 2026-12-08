@@ -51,11 +51,7 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
     setSubmitted(true)
   }
 
-  const title = submitted
-    ? "Open your email app"
-    : isQuote
-      ? "Request a quote"
-      : "Start a conversation"
+  const title = submitted ? "Open your email app" : isQuote ? "Request a quote" : "Start a conversation"
 
   const description = submitted
     ? `Your email app should open with a message to ${CONTACT_EMAIL}. If nothing opens, email us directly.`
@@ -84,7 +80,7 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
             <X className="size-5" aria-hidden="true" />
           </Dialog.Close>
 
-          <Dialog.Title className="pr-10 font-heading text-2xl tracking-tight sm:text-3xl">{title}</Dialog.Title>
+          <Dialog.Title className="font-heading pr-10 text-2xl tracking-tight sm:text-3xl">{title}</Dialog.Title>
           <Dialog.Description className="mt-3 text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
             {description}
           </Dialog.Description>
@@ -93,13 +89,13 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="font-mono text-sm tracking-wide text-neutral-700 underline underline-offset-4 transition-colors hover:text-accent dark:text-neutral-300"
+                className="hover:text-accent font-mono text-sm tracking-wide text-neutral-700 underline underline-offset-4 transition-colors dark:text-neutral-300"
               >
                 {CONTACT_EMAIL}
               </a>
               <Dialog.Close
                 className={cn(
-                  "inline-flex min-h-12 min-w-28 items-center justify-center border border-cta bg-cta px-5",
+                  "border-cta bg-cta inline-flex min-h-12 min-w-28 items-center justify-center border px-5",
                   "font-mono text-sm tracking-wide text-neutral-900 uppercase transition-colors hover:border-neutral-900 hover:bg-white"
                 )}
               >
@@ -114,7 +110,7 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
                   required
                   name="name"
                   autoComplete="name"
-                  className="min-h-12 border border-neutral-300 bg-white px-3 text-base text-neutral-900 outline-none focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-cta/40 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-50 dark:focus-visible:border-cta"
+                  className="focus-visible:ring-cta/40 dark:focus-visible:border-cta min-h-12 border border-neutral-300 bg-white px-3 text-base text-neutral-900 outline-none focus-visible:border-neutral-900 focus-visible:ring-2 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-50"
                 />
               </label>
               <label className="flex flex-col gap-2 text-sm text-neutral-700 dark:text-neutral-300">
@@ -124,7 +120,7 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
                   type="email"
                   name="email"
                   autoComplete="email"
-                  className="min-h-12 border border-neutral-300 bg-white px-3 text-base text-neutral-900 outline-none focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-cta/40 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-50 dark:focus-visible:border-cta"
+                  className="focus-visible:ring-cta/40 dark:focus-visible:border-cta min-h-12 border border-neutral-300 bg-white px-3 text-base text-neutral-900 outline-none focus-visible:border-neutral-900 focus-visible:ring-2 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-50"
                 />
               </label>
               {isQuote ? (
@@ -134,13 +130,13 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
                     required
                     name="project"
                     rows={4}
-                    className="border border-neutral-300 bg-white px-3 py-3 text-base text-neutral-900 outline-none focus-visible:border-neutral-900 focus-visible:ring-2 focus-visible:ring-cta/40 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-50 dark:focus-visible:border-cta"
+                    className="focus-visible:ring-cta/40 dark:focus-visible:border-cta border border-neutral-300 bg-white px-3 py-3 text-base text-neutral-900 outline-none focus-visible:border-neutral-900 focus-visible:ring-2 dark:border-neutral-600 dark:bg-neutral-950 dark:text-neutral-50"
                   />
                 </label>
               ) : null}
               <p className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
                 Continues in your email app to {CONTACT_EMAIL}. See our{" "}
-                <a href="/privacy" className="underline underline-offset-2 hover:text-accent">
+                <a href="/privacy" className="hover:text-accent underline underline-offset-2">
                   Privacy Notice
                 </a>
                 .
@@ -152,7 +148,7 @@ export function JoinModal({ children, plan, intent = "quote" }: JoinModalProps) 
                 <button
                   type="submit"
                   className={cn(
-                    "inline-flex min-h-12 min-w-28 items-center justify-center border border-cta bg-cta px-5",
+                    "border-cta bg-cta inline-flex min-h-12 min-w-28 items-center justify-center border px-5",
                     "font-mono text-sm tracking-wide text-neutral-900 uppercase transition-colors hover:border-neutral-900 hover:bg-white"
                   )}
                 >

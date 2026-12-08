@@ -11,11 +11,11 @@
  *   HOSTINGER_NODE_VERSION – 18 | 20 | 22 | 24 (default 22)
  *   DEPLOY_MESSAGE         – deployment history label
  */
+import { spawnSync } from "node:child_process"
 import { mkdtempSync, readFileSync, statSync } from "node:fs"
 import { rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { spawnSync } from "node:child_process"
 
 const API = "https://developers.hostinger.com/api"
 const ARCHIVE_NAME = "sharedcreatives-app.zip"

@@ -1,9 +1,14 @@
+import Link from "next/link"
+
+import { SITE } from "@/lib/site"
+
 const links = [
+  { href: "/about", label: "About" },
   { href: "/#why", label: "Why" },
   { href: "/#work", label: "Work" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ] as const
 
 const legalLinks = [
@@ -16,15 +21,15 @@ export function SiteFooter() {
     <footer className="border-t border-neutral-800 bg-neutral-950 text-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-6 py-14 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-16">
         <div className="max-w-md">
-          <p className="font-heading text-2xl tracking-tight sm:text-3xl">Shared Creatives Collective</p>
+          <p className="font-heading text-2xl tracking-tight sm:text-3xl">{SITE.name}</p>
           <p className="mt-3 text-base leading-relaxed text-neutral-400">
             Profit for all. Software and product work by people who share the upside of what they ship.
           </p>
           <a
-            href="mailto:hello@sharedcreatives.com"
+            href={`mailto:${SITE.email}`}
             className="mt-5 inline-block font-mono text-sm tracking-[0.08em] text-neutral-300 transition-colors hover:text-cta"
           >
-            hello@sharedcreatives.com
+            {SITE.email}
           </a>
         </div>
 
@@ -32,12 +37,12 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-6 gap-y-3">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   className="font-mono text-sm tracking-[0.14em] text-neutral-300 uppercase transition-colors hover:text-cta"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -51,12 +56,12 @@ export function SiteFooter() {
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {legalLinks.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="font-mono text-xs tracking-[0.14em] text-neutral-400 uppercase transition-colors hover:text-cta"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

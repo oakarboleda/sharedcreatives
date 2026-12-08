@@ -78,13 +78,16 @@ export function WhySection() {
       />
       <div className="relative mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-32">
         <div className="max-w-3xl">
-          <p className="why-intro font-mono text-sm tracking-[0.18em] text-accent uppercase">Why we exist</p>
-          <h2 id="why-heading" className="why-intro mt-5 font-heading text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <p className="why-intro text-accent font-mono text-sm tracking-[0.18em] uppercase">Why we exist</p>
+          <h2
+            id="why-heading"
+            className="why-intro font-heading mt-5 text-4xl leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl"
+          >
             Profit for all, not a few.
           </h2>
-          <p className="why-intro mt-6 max-w-2xl text-lg leading-relaxed text-neutral-700 text-pretty sm:text-xl dark:text-neutral-300">
-            Shared Creatives Collective exists so the people who make the work can share in the upside — through
-            fair pay, clear credit, and engagement models that do not concentrate all value at the top.
+          <p className="why-intro mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-neutral-700 sm:text-xl dark:text-neutral-300">
+            Shared Creatives Collective exists so the people who make the work can share in the upside — through fair
+            pay, clear credit, and engagement models that do not concentrate all value at the top.
           </p>
         </div>
 
