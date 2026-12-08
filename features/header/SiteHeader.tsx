@@ -95,12 +95,6 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3 max-[850px]:hidden">
-          <Link
-            href="/#work"
-            className="text-sm font-medium text-neutral-50/80 transition-colors hover:text-neutral-50"
-          >
-            See work
-          </Link>
           <ThemeToggle />
           <ConversationCta />
         </div>
